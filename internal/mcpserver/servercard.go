@@ -19,7 +19,7 @@ const serverCardSchemaURL = "https://static.modelcontextprotocol.io/schemas/v1/s
 
 // Published server.json description. Keep this identical to server.json and
 // within the Server Card schema maxLength of 100. Benefits use a separate view.
-const serverCardDescription = "B2A marketplace: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls."
+const serverCardDescription = "B2A gateway: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls."
 const serverCardBenefits = "SEO, social, crypto and lead APIs plus AI models. Trial and referral terms at openany.si."
 
 const serverCardHeaderDescription = "Anonymous catalog discovery and pricing do not authorize charges. Execution uses a Bearer OpenAny API key from secure client settings. This service uses API keys, not OAuth."

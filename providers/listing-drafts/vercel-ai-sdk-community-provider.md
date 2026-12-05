@@ -6,7 +6,7 @@
 
 # OpenAny Provider
 
-[OpenAny](https://openany.si) is the B2A (business to agent) marketplace. The `openany-ai-sdk-provider` package calls the documented text Chat Completions endpoint with your own OpenAny API key. It does not call the MCP marketplace endpoint and it does not grant access to OpenAny's data APIs.
+[OpenAny](https://openany.si) is the B2A (business to agent) gateway. The `openany-ai-sdk-provider` package calls the documented text Chat Completions endpoint with your own OpenAny API key. It does not call the MCP gateway endpoint and it does not grant access to OpenAny's data APIs.
 
 ## Setup
 

@@ -1,6 +1,6 @@
 # OpenAny
 
-The business-to-agent marketplace. One MCP endpoint for data APIs across social, SEO/search, company/leads, finance and legal, plus AI models for chat, reasoning, image, video and audio—including GPT, Claude, Gemini, DeepSeek, Qwen, Midjourney, Veo and Kling. Browse free; usage-based calls.
+The business-to-agent gateway. One MCP endpoint for data APIs across social, SEO/search, company/leads, finance and legal, plus AI models for chat, reasoning, image, video and audio—including GPT, Claude, Gemini, DeepSeek, Qwen, Midjourney, Veo and Kling. Browse free; usage-based calls.
 
 This plugin registers `https://mcp.openany.si` through the harness MCP manager. The server lists five tools by default: `openany_overview`, `search_apis`, `get_api`, `run_api`, and `get_account`.
 

@@ -6,7 +6,7 @@
 
 One MCP endpoint for keyword research, Xiaohongshu and Douyin posts, email finding, token prices, and AI models. Browse and price-check free; usage-based execution.
 
-OpenAny is the B2A (business to agent) marketplace. Add one MCP endpoint, https://mcp.openany.si, and your agent can find and use data APIs and AI models.
+OpenAny is the B2A (business to agent) gateway. Add one MCP endpoint, https://mcp.openany.si, and your agent can find and use data APIs and AI models.
 
 APIs cover social and content (Xiaohongshu / 小红书 / RedNote, Douyin / 抖音 / TikTok China, Weibo / 微博, international TikTok, X/Twitter, Instagram, and YouTube), SEO, search and scraping (DataForSEO, Serper, Tavily), crypto and on-chain data (CoinGecko, DefiLlama, DexScreener, Hyperliquid, Polymarket), company and lead data (Hunter, Crustdata, QCC), finance and macro (FRED, Financial Datasets), and legal (PKULaw).
 
@@ -343,7 +343,7 @@ Its Authorization header is optional. The value is `Bearer {OPENANY_API_KEY}`,
 Browsing does not need the key. `run_api` does.
 
 The registry description is limited to 100 characters, so its wording is
-shorter than the full description above. [`server.json`](server.json) is version `0.1.5`. Its description is exactly `B2A marketplace: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls.` The remote URL stays `https://mcp.openany.si`. Local setup does not run
+shorter than the full description above. [`server.json`](server.json) is version `0.1.5`. Its description is exactly `B2A gateway: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls.` The remote URL stays `https://mcp.openany.si`. Local setup does not run
 `mcp-publisher publish`. Publishing `0.1.5` is a separate manual registry step.
 
 [`glama.json`](glama.json) names the Glama maintainer for this repository.

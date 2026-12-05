@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ENDPOINT = "https://mcp.openany.si"
 RECOMMENDED = "https://mcp.openany.si"
 FULL_CATALOG = "https://mcp.openany.si/mcp"
-REGISTRY_DESCRIPTION = "B2A marketplace: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls."
+REGISTRY_DESCRIPTION = "B2A gateway: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls."
 
 
 class PublicDocsTests(unittest.TestCase):
@@ -90,7 +90,7 @@ class PublicDocsTests(unittest.TestCase):
         for target in re.findall(r"\]\(([^)]+)\)", readme):
             if not target.startswith(("https://", "#")):
                 self.assertTrue((ROOT / target).exists(), target)
-        for text in ["Alephant AI LLC", "No OAuth", "Confirmed authentication header", "OpenAny is the B2A (business to agent) marketplace", "data APIs and AI models", "Browsing, search, and price checks do not need a key", "no subscription", "https://api.openany.si/v1", "Authorization: Bearer <OpenAny API key>` is optional"]:
+        for text in ["Alephant AI LLC", "No OAuth", "Confirmed authentication header", "OpenAny is the B2A (business to agent) gateway", "data APIs and AI models", "Browsing, search, and price checks do not need a key", "no subscription", "https://api.openany.si/v1", "Authorization: Bearer <OpenAny API key>` is optional"]:
             self.assertIn(text, readme)
         self.assertNotIn("168+", readme)
         self.assertNotIn("4,400+", readme)

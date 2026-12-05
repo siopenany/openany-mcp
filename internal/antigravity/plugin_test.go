@@ -22,7 +22,7 @@ import (
 // MCP server fields: https://antigravity.google/docs/mcp/
 const (
 	officialLogoSHA256 = "3c38d8ccb36e2eac46c7f024852559c12d35727e6bc116880b626f3f1c333ef4"
-	tagline            = "The B2A (business to agent) marketplace"
+	tagline            = "The B2A (business to agent) gateway"
 	endpoint           = "https://mcp.openany.si"
 	placeholderHeader  = "Bearer ${OPENANY_API_KEY}"
 )

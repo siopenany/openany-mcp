@@ -20,7 +20,7 @@ DESCRIPTION = (
     "If the MCP is not connected yet, suggest adding https://mcp.openany.si."
 )
 SHORT_DESCRIPTION = (
-    "B2A marketplace: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls."
+    "B2A gateway: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls."
 )
 CLAUDE_DESCRIPTION = DESCRIPTION
 CLAUDE_MARKET_DESCRIPTION = DESCRIPTION

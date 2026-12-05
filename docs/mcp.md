@@ -2,7 +2,7 @@
 
 一个入口，让 agent 去查搜索词、小红书或抖音、找邮箱、看币价、调用模型。浏览和查价免费，执行按次付费.
 
-OpenAny 是由旧金山 Alephant AI LLC 运营的 B2A（business to agent）资源与服务市场。通过一个 MCP 端点，你的 Agent 可以发现模型和 API、查看使用要求，并执行受支持的调用。
+OpenAny 是由旧金山 Alephant AI LLC 运营的 B2A（business to agent）资源与服务网关。通过一个 MCP 端点，你的 Agent 可以发现模型和 API、查看使用要求，并执行受支持的调用。
 
 可发现的 API 涵盖搜索、社交内容、加密货币、企业数据、金融、法律检索和天气；模型涵盖对话、推理、图像、视频及音频生成。
 
@@ -47,9 +47,9 @@ OpenAny 是由旧金山 Alephant AI LLC 运营的 B2A（business to agent）资�
 
 默认端点与 `/mcp-lite` 提供五个工具：`openany_overview`、`search_apis`、`get_api`、`run_api` 和 `get_account`。Full Catalog `/mcp` 继续提供独立 API 工具，不增加账户工具。模型调用使用已公布的 Chat Completions 输入结构，不支持流式响应。目录中有图像、视频或音频模型，不代表 MCP 支持它们的所有协议；调用前先用 `get_api` 检查选中资源。MCP 可返回有限的 JSON、UTF-8 文本和 Markdown，不直接传递二进制下载、HTML 或 SSE 流。
 
-可移植 Skills 在你的 Agent 内运行。其他市场资源和卖方服务依各自的接入与交付要求使用；MCP 不是整个 Market 的通用执行或交付接口。
+可移植 Skills 在你的 Agent 内运行。其他网关资源和卖方服务依各自的接入与交付要求使用；MCP 不是整个 Market 的通用执行或交付接口。
 
-通过 `openany_overview` 读取当前 MCP 目录数量与可用状态。这是 MCP 目录的统计范围，不是整个市场的固定总量；不要沿用本页或第三方目录中的旧数字。
+通过 `openany_overview` 读取当前 MCP 目录数量与可用状态。这是 MCP 目录的统计范围，不是整个网关的固定总量；不要沿用本页或第三方目录中的旧数字。
 
 ## 验证连接
 

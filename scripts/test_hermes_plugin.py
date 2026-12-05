@@ -77,7 +77,7 @@ class HermesPluginManifestTests(unittest.TestCase):
 
     def test_readme_discloses_network_billing_install_and_removal(self):
         for phrase in (
-            "the B2A (business to agent) marketplace",
+            "the B2A (business to agent) gateway",
             "mcp.openany.si",
             "pay-per-call",
             "OPENANY_API_KEY",

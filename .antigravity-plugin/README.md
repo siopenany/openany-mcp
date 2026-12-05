@@ -1,6 +1,6 @@
 # OpenAny for Google Antigravity
 
-The B2A (business to agent) marketplace. This plugin connects Antigravity to the hosted MCP server at `https://mcp.openany.si`.
+The B2A (business to agent) gateway. This plugin connects Antigravity to the hosted MCP server at `https://mcp.openany.si`.
 
 It wraps that remote server only. It does not install a local process, change the OpenAny service, or start a subscription.
 

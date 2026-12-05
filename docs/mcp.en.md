@@ -2,7 +2,7 @@
 
 One MCP endpoint for keyword research, Xiaohongshu and Douyin posts, email finding, token prices, and AI models. Browse and price-check free; usage-based execution.
 
-OpenAny is a B2A (business to agent) marketplace for resources and services, operated by Alephant AI LLC in San Francisco. Connect your agent to discover models and APIs, inspect their requirements and execute supported calls through one MCP endpoint.
+OpenAny is a B2A (business to agent) gateway for resources and services, operated by Alephant AI LLC in San Francisco. Connect your agent to discover models and APIs, inspect their requirements and execute supported calls through one MCP endpoint.
 
 Discover APIs for search, social content, crypto, company data, finance, legal research and weather, alongside models for chat, reasoning, image, video and audio generation.
 
@@ -47,9 +47,9 @@ These are examples, not an exhaustive list or a promise that every provider prod
 
 The default server and `/mcp-lite` expose five tools: `openany_overview`, `search_apis`, `get_api`, `run_api` and `get_account`. Full Catalog `/mcp` continues to expose individual API tools, without an account tool. Model calls use the published Chat Completions input shape, without streaming. An image, video or audio listing does not imply that every protocol is supported through MCP. Inspect `get_api` for the selected resource before calling it. MCP carries finite JSON, UTF-8 text and Markdown responses, not binary downloads, HTML or SSE streams.
 
-Portable skills run in your agent. Other marketplace resources and seller services follow their own access and delivery requirements; MCP is not a universal execution or delivery interface for the entire Market.
+Portable skills run in your agent. Other gateway resources and seller services follow their own access and delivery requirements; MCP is not a universal execution or delivery interface for the entire Market.
 
-Use `openany_overview` for current MCP catalog counts and availability flags. These are MCP catalog counts, not a fixed total for the whole marketplace. Do not reuse old numbers from this page or third-party listings.
+Use `openany_overview` for current MCP catalog counts and availability flags. These are MCP catalog counts, not a fixed total for the whole gateway. Do not reuse old numbers from this page or third-party listings.
 
 ## Verify your connection
 
