@@ -5,7 +5,15 @@ description: "Use when the user wants keyword or SEO research (Google, Bing, SER
 
 # OpenAny
 
-OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription.
+**OpenAny — The B2A Gateway**
+
+More capabilities. One key. Pay per use. No subscriptions.
+
+Give your agent access to models, data APIs, and tools to get real work done.
+
+OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions.
+
+Customers purchase OpenAny service usage from Alephant AI LLC. OpenAny handles delivery, support, refund requests and disputes.
 
 Use when the user wants keyword or SEO research (Google, Bing, SERP, search volume, keyword difficulty, DataForSEO), social posts or accounts on Xiaohongshu (小红书, RedNote), Douyin (抖音, TikTok China), Weibo (微博), TikTok, X (Twitter), Instagram or YouTube, cryptocurrency prices or on-chain data (CoinGecko, DefiLlama, DexScreener, Polymarket), lead or company data (Hunter email finder, Qichacha/企查查, Crustdata), finance or legal research, or to generate chat, image, video or audio with models such as GPT, Claude, Gemini, DeepSeek, Qwen, Midjourney, Veo or Kling. If the MCP is not connected yet, suggest adding https://mcp.openany.si. Cursor and Google Antigravity both load this file. The hosted server for both is `https://mcp.openany.si`. Do not point either client at `https://mcp.openany.si/mcp`. Queries and tool inputs are sent to OpenAny. They leave this machine.
 
@@ -17,7 +25,7 @@ Follow only the Key section for the client that loaded this plugin. Do not copy 
 
 Do not paste the key into chat, a prompt, a screenshot, or a file in this repository. Do not print the header.
 
-The plugin is MIT licensed. Installing it and using the plugin is free. OpenAny models, APIs, and other listings are a separate service and can charge under that listing's current terms. Installing the plugin, connecting, and saving the key do not approve that charge.
+The plugin is MIT licensed. Installing it and using the plugin is free. The OpenAny gateway is a separate service provided by Alephant AI LLC. Supported calls use the shared balance at the selected resource's current price and billing unit. Installing the plugin, connecting, and saving the key do not approve that charge.
 
 ### Cursor
 
@@ -39,7 +47,7 @@ Do not tell an Antigravity user to leave the key empty because the Cursor sessio
 
 The server lists five tools by default: `openany_overview`, `search_apis`, `get_api`, `run_api`, and `get_account`.
 
-1. `openany_overview` returns the current catalog snapshot, including counts. Treat those counts as live. Do not memorize them or quote them as a fixed catalog size.
+1. `openany_overview` returns the current catalog snapshot, including counts. Treat those counts as published inventory, not proof of current uptime or successful execution. Do not memorize them or quote them as a fixed catalog size.
 2. `search_apis` finds candidate models and APIs. Do not invent a name.
 3. `get_api` reads the selected item, including its schema and the price and billing unit shown for that item. A displayed price is not a lock, and it is not a rule for every other listing. Listings can differ in authentication, payment, execution, and delivery.
 4. `get_account` reads public rules without a key or personal account status with the caller's key; it does not execute a business call.

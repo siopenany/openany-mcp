@@ -41,7 +41,7 @@ func TestGuideLanguageAndHTMLNegotiation(t *testing.T) {
 	if status != 200 || !strings.HasPrefix(media, "text/plain") || !strings.HasPrefix(body, "# OpenAny MCP\n") || !strings.Contains(body, "Get started in 3 steps") || !strings.Contains(body, "Choose an endpoint") || strings.Contains(body, "选择入口") || strings.Contains(body, "developer-docs") {
 		t.Fatal("default guide", status, media, body[:80])
 	}
-	for _, phrase := range []string{"OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools.", "Xiaohongshu / 小红书 / RedNote", "Douyin / 抖音 / TikTok China", "Weibo / 微博", "international TikTok", "Is this keyword worth writing?"} {
+	for _, phrase := range []string{"OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance.", "Xiaohongshu / 小红书 / RedNote", "Douyin / 抖音 / TikTok China", "Weibo / 微博", "international TikTok", "Is this keyword worth writing?"} {
 		if !strings.Contains(body, phrase) {
 			t.Fatalf("english guide missing %q", phrase)
 		}

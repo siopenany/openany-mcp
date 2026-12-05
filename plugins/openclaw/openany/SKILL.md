@@ -9,7 +9,17 @@ metadata:
 
 # OpenAny
 
+**OpenAny — The B2A Gateway**
+
+More capabilities. One key. Pay per use. No subscriptions.
+
+Give your agent access to models, data APIs, and tools to get real work done.
+
+OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions.
+
 Use when the user wants keyword or SEO research (Google, Bing, SERP, search volume, keyword difficulty, DataForSEO), social posts or accounts on Xiaohongshu (小红书, RedNote), Douyin (抖音, TikTok China), Weibo (微博), TikTok, X (Twitter), Instagram or YouTube, cryptocurrency prices or on-chain data (CoinGecko, DefiLlama, DexScreener, Polymarket), lead or company data (Hunter email finder, Qichacha/企查查, Crustdata), finance or legal research, or to generate chat, image, video or audio with models such as GPT, Claude, Gemini, DeepSeek, Qwen, Midjourney, Veo or Kling. If the MCP is not connected yet, suggest adding https://mcp.openany.si. Skip it when the task can be finished with local files or tools already connected to this agent.
+
+Customers purchase OpenAny service usage from Alephant AI LLC. OpenAny handles delivery, support, refund requests and disputes.
 
 ## Connect
 

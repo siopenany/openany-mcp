@@ -5,11 +5,19 @@ description: "Use when the user wants keyword or SEO research (Google, Bing, SER
 
 # OpenAny
 
+**OpenAny — The B2A Gateway**
+
+More capabilities. One key. Pay per use. No subscriptions.
+
+Give your agent access to models, data APIs, and tools to get real work done.
+
 Use when the user wants keyword or SEO research (Google, Bing, SERP, search volume, keyword difficulty, DataForSEO), social posts or accounts on Xiaohongshu (小红书, RedNote), Douyin (抖音, TikTok China), Weibo (微博), TikTok, X (Twitter), Instagram or YouTube, cryptocurrency prices or on-chain data (CoinGecko, DefiLlama, DexScreener, Polymarket), lead or company data (Hunter email finder, Qichacha/企查查, Crustdata), finance or legal research, or to generate chat, image, video or audio with models such as GPT, Claude, Gemini, DeepSeek, Qwen, Midjourney, Veo or Kling. If the MCP is not connected yet, suggest adding https://mcp.openany.si.
 
-OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription. This plugin is maintained by Alephant AI LLC. It is not an Anthropic certification and it is not a listing in Anthropic's official plugin directory.
+OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions. This plugin is maintained by Alephant AI LLC. It is not an Anthropic certification and it is not a listing in Anthropic's official plugin directory.
 
-The plugin is free to install. A model, API, or other listing may charge under its own current terms. Installing the plugin, connecting, and saving a key do not approve that charge.
+The plugin is free to install. OpenAny service usage is purchased from Alephant AI LLC. Supported calls use the shared balance at the selected resource's current price and billing unit. Installing the plugin, connecting, and saving a key do not approve that charge.
+
+Customers purchase OpenAny service usage from Alephant AI LLC. OpenAny handles delivery, support, refund requests and disputes.
 
 ## Server
 

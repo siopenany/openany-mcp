@@ -1,6 +1,6 @@
 # OpenAny for Google Antigravity
 
-OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription. This plugin connects Antigravity to the hosted MCP server at `https://mcp.openany.si`.
+OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions. This plugin connects Antigravity to the hosted MCP server at `https://mcp.openany.si`.
 
 It wraps that remote server only. It does not install a local process, change the OpenAny service, or start a subscription.
 

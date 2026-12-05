@@ -16,11 +16,11 @@ Auth: API key through `Authorization: Bearer YOUR_OPENANY_KEY` for business exec
 
 Short description:
 
-> OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription.
+> OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions.
 
 Long description:
 
-> OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription.
+> OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions.
 >
 > Add one MCP endpoint, https://mcp.openany.si, and your agent can find and use data APIs and AI models.
 >
@@ -68,7 +68,7 @@ After it is listed, record the real connector URL and copy the actual badge URL 
 ```markdown
 - [OpenAny](https://openany.si/) `https://mcp.openany.si`
   [![OpenAny MCP connector](GLAMA_BADGE_URL)](GLAMA_CONNECTOR_URL)
-  🔑 - OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription.
+  🔑 - OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions.
 ```
 
 PR title: `Add OpenAny remote MCP server`
@@ -101,7 +101,7 @@ The following is a field draft. Confirm any additional required fields against t
 - name: OpenAny MCP
   url: https://openany.si/
   docs_url: https://mcp.openany.si/docs/mcp
-  description: "OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription."
+  description: "OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions."
   category: tool-protocols-and-servers
   last_verified: 2026-11-06
 ```
@@ -119,7 +119,7 @@ PR body:
 [Rules](https://github.com/farol-team/awesome-agent-services/blob/main/contributing.md). Add the following row to Tools & Integrations, following the actual ordering of that section. The guide mentions both appending and alphabetical order; place OpenAny alphabetically and mention the choice if the maintainer requests otherwise.
 
 ```markdown
-| [OpenAny MCP](https://openany.si/) | OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription. | Hosted service / Usage-based API calls |
+| [OpenAny MCP](https://openany.si/) | OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions. | Hosted service / Usage-based API calls |
 ```
 
 PR title: `Add OpenAny MCP to Tools & Integrations`

@@ -6,7 +6,7 @@
 
 # OpenAny Provider
 
-OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription. The `openany-ai-sdk-provider` package calls the documented text Chat Completions endpoint with your own OpenAny API key. It does not call the MCP gateway endpoint and it does not grant access to OpenAny's data APIs.
+OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions. The `openany-ai-sdk-provider` package calls the documented text Chat Completions endpoint with your own OpenAny API key. It does not call the MCP gateway endpoint and it does not grant access to OpenAny's data APIs.
 
 ## Setup
 

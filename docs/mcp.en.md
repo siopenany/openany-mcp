@@ -1,6 +1,6 @@
 # OpenAny MCP
 
-OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription.
+OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions.
 
 Discover APIs for search, social content, crypto, company data, finance, legal research and weather, alongside models for chat, reasoning, image, video and audio generation.
 
@@ -45,7 +45,7 @@ These are examples, not an exhaustive list or a promise that every provider prod
 
 The default server and `/mcp-lite` expose five tools: `openany_overview`, `search_apis`, `get_api`, `run_api` and `get_account`. Full Catalog `/mcp` continues to expose individual API tools, without an account tool. Model calls use the published Chat Completions input shape, without streaming. An image, video or audio listing does not imply that every protocol is supported through MCP. Inspect `get_api` for the selected resource before calling it. MCP carries finite JSON, UTF-8 text and Markdown responses, not binary downloads, HTML or SSE streams.
 
-Portable skills run in your agent. Other gateway resources and seller services follow their own access and delivery requirements; MCP is not a universal execution or delivery interface for the entire Market.
+The OpenAny connection Skill and client plugins configure your existing agent. Callable Skills execute in the supplier-operated service environment and are billed per call through OpenAny; they are not installed to execute in the buyer's environment. OpenAny handles the customer transaction. Each resource retains its supported protocol and delivery requirements; MCP is not a universal execution interface for the entire catalog.
 
 Use `openany_overview` for current MCP catalog counts and availability flags. These are MCP catalog counts, not a fixed total for the whole gateway. Do not reuse old numbers from this page or third-party listings.
 

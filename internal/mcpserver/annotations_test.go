@@ -93,7 +93,7 @@ func TestToolListAdvertisesTitlesAndAnnotations(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := string(doc)
-	if !bytes.Contains(doc, []byte("OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools.")) {
+	if !bytes.Contains(doc, []byte("OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance.")) {
 		t.Fatal("annotation doc dropped the tagline")
 	}
 	for _, phrase := range []string{

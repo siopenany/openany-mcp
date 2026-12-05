@@ -1,6 +1,6 @@
 # pi-openany
 
-OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription.
+OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions.
 
 Pi package for [OpenAny](https://openany.si). One MCP endpoint, `https://mcp.openany.si`, exposes five tools by default: `openany_overview`, `search_apis`, `get_api`, `run_api`, and `get_account`. Discover data APIs across social (Xiaohongshu / 小红书 / RedNote, Douyin / 抖音 / TikTok China, Weibo / 微博, international TikTok, X/Twitter, Instagram, YouTube), SEO, crypto, company, finance, and legal, and AI models (GPT, Claude, Gemini, DeepSeek, Qwen, Midjourney, Veo, Kling). If the MCP is not connected yet, suggest adding https://mcp.openany.si.
 

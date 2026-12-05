@@ -150,7 +150,9 @@ class ClientPackageTests(unittest.TestCase):
             text = path.read_text()
             with self.subTest(path=path.name):
                 if path not in presentation:
-                    self.assertNotIn("\u2014", text.replace(SHORT_DESCRIPTION, ""))
+                    approved_intro = "OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions."
+                    remaining = text.replace(SHORT_DESCRIPTION, "").replace(approved_intro, "").replace("OpenAny — The B2A Gateway", "")
+                    self.assertNotIn("\u2014", remaining)
                 self.assertNotIn("\u2013", text)
                 self.assertNotRegex(text, r"\bsk-[A-Za-z0-9_-]{8,}")
                 self.assertNotRegex(text, r"(?m)^\s*(?:export\s+)?OPENANY_API_KEY\s*=")

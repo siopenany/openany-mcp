@@ -23,7 +23,7 @@ import (
 const (
 	officialLogoSHA256 = "3c38d8ccb36e2eac46c7f024852559c12d35727e6bc116880b626f3f1c333ef4"
 	shortDescription   = "OpenAny — The B2A Gateway. Give your agent access to models, data APIs, and tools to get real work done."
-	fullIntro          = "OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription."
+	fullIntro          = "OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions."
 	endpoint           = "https://mcp.openany.si"
 	placeholderHeader  = "Bearer ${OPENANY_API_KEY}"
 )

@@ -77,7 +77,7 @@ class HermesPluginManifestTests(unittest.TestCase):
 
     def test_readme_discloses_network_billing_install_and_removal(self):
         for phrase in (
-            "OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools.",
+            "OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance.",
             "mcp.openany.si",
             "pay-per-call",
             "OPENANY_API_KEY",

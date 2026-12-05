@@ -14,7 +14,7 @@ It is **not** listed in the LangChain integration docs. LangChain does not accep
 
 The root MCP URL `https://mcp.openany.si` is a different product surface. This class never posts chat requests there.
 
-OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription. The gateway also lists data APIs and AI models. This chat class does not grant access to those APIs.
+OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions. The gateway also lists data APIs and AI models. This chat class does not grant access to those APIs.
 
 ## Install
 
