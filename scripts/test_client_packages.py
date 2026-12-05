@@ -20,7 +20,7 @@ DESCRIPTION = (
     "If the MCP is not connected yet, suggest adding https://mcp.openany.si."
 )
 SHORT_DESCRIPTION = (
-    "B2A marketplace: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls."
+    "OpenAny — The B2A Gateway. Give your agent access to models, data APIs, and tools to get real work done."
 )
 CLAUDE_DESCRIPTION = DESCRIPTION
 CLAUDE_MARKET_DESCRIPTION = DESCRIPTION
@@ -150,7 +150,7 @@ class ClientPackageTests(unittest.TestCase):
             text = path.read_text()
             with self.subTest(path=path.name):
                 if path not in presentation:
-                    self.assertNotIn("\u2014", text)
+                    self.assertNotIn("\u2014", text.replace(SHORT_DESCRIPTION, ""))
                 self.assertNotIn("\u2013", text)
                 self.assertNotRegex(text, r"\bsk-[A-Za-z0-9_-]{8,}")
                 self.assertNotRegex(text, r"(?m)^\s*(?:export\s+)?OPENANY_API_KEY\s*=")

@@ -1,8 +1,8 @@
 # Connect to OpenAny MCP
 
-One MCP endpoint for keyword research, Xiaohongshu and Douyin posts, email finding, token prices, and AI models. Browse and price-check free; usage-based execution.
+OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription.
 
-OpenAny is the B2A (business to agent) marketplace. Add one MCP endpoint, https://mcp.openany.si, and your agent can find and use data APIs and AI models.
+Add one MCP endpoint, https://mcp.openany.si, and your agent can find and use data APIs and AI models.
 
 APIs cover social and content (Xiaohongshu / 小红书 / RedNote, Douyin / 抖音 / TikTok China, Weibo / 微博, international TikTok, X/Twitter, Instagram, and YouTube), SEO, search and scraping (DataForSEO, Serper, Tavily), crypto and on-chain data (CoinGecko, DefiLlama, DexScreener, Hyperliquid, Polymarket), company and lead data (Hunter, Crustdata, QCC), finance and macro (FRED, Financial Datasets), and legal (PKULaw).
 

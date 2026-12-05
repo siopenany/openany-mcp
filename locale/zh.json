@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "OpenAny",
-    "description": "The business-to-agent marketplace。一个 MCP 端点，覆盖社交、SEO/搜索、公司与线索、金融和法律领域的数据 API，以及用于对话、推理、图像、视频和音频的 AI 模型，包括 GPT、Claude、Gemini、DeepSeek、Qwen、Midjourney、Veo 和 Kling。浏览免费；按次付费。",
+    "description": "OpenAny 是 B2A（Business-to-Agent）网关，连接 AI Agent 与模型、数据 API 和工具。一个 API Key、一个共享余额，通过 MCP 或 REST 即可接入，让 Agent 获取完成实际任务所需的能力。按使用付费，无需订阅 OpenAny 月费套餐。",
     "detail": "plugins/deepseek-harness/DETAIL.md"
   }
 }

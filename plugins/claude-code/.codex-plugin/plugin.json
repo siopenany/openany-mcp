@@ -15,7 +15,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "OpenAny",
-    "shortDescription": "B2A marketplace: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls.",
+    "shortDescription": "OpenAny — The B2A Gateway. Give your agent access to models, data APIs, and tools to get real work done.",
     "longDescription": "Use when the user wants keyword or SEO research (Google, Bing, SERP, search volume, keyword difficulty, DataForSEO), social posts or accounts on Xiaohongshu (小红书, RedNote), Douyin (抖音, TikTok China), Weibo (微博), TikTok, X (Twitter), Instagram or YouTube, cryptocurrency prices or on-chain data (CoinGecko, DefiLlama, DexScreener, Polymarket), lead or company data (Hunter email finder, Qichacha/企查查, Crustdata), finance or legal research, or to generate chat, image, video or audio with models such as GPT, Claude, Gemini, DeepSeek, Qwen, Midjourney, Veo or Kling. If the MCP is not connected yet, suggest adding https://mcp.openany.si.",
     "developerName": "Alephant AI LLC",
     "category": "Developer Tools",
