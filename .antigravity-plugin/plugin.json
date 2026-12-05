@@ -3,7 +3,7 @@
   "name": "openany",
   "displayName": "OpenAny",
   "version": "0.1.0",
-  "description": "The B2A (business to agent) gateway. Use for keyword research, Xiaohongshu, Douyin, email finding, and token prices. Browse free; pay per call.",
+  "description": "OpenAny — The B2A Gateway. Give your agent access to models, data APIs, and tools to get real work done.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Is this keyword worth writing?",

@@ -214,7 +214,7 @@ describe('package layout', () => {
   })
 
   it('ships the saved marketplace introduction through the DSH display fields', () => {
-    const intro = 'The business-to-agent gateway. One MCP endpoint for data APIs across social, SEO/search, company/leads, finance and legal, plus AI models for chat, reasoning, image, video and audio—including GPT, Claude, Gemini, DeepSeek, Qwen, Midjourney, Veo and Kling. Browse free; usage-based calls.'
+    const intro = 'OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription.'
     const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
     const english = JSON.parse(readFileSync(join(root, 'locale/en.json'), 'utf8'))
     const chinese = JSON.parse(readFileSync(join(root, 'locale/zh.json'), 'utf8'))
@@ -228,14 +228,11 @@ describe('package layout', () => {
     assert.equal(manifest.exports['./icon'], './plugins/deepseek-harness/icon.svg')
     assert.equal(detail.includes(intro), true)
     assert.equal(readme.startsWith('# OpenAny for DeepSeek Harness\n\n' + intro + '\n'), true)
-    assert.equal(chinese.meta.description.startsWith('The business-to-agent gateway'), true)
+    assert.equal(chinese.meta.description, 'OpenAny 是 B2A（Business-to-Agent）网关，连接 AI Agent 与模型、数据 API 和工具。一个 API Key、一个共享余额，通过 MCP 或 REST 即可接入，让 Agent 获取完成实际任务所需的能力。按使用付费，无需订阅 OpenAny 月费套餐。')
     assert.equal(chinese.meta.description.includes('4,400+'), false)
     assert.equal(chinese.meta.description.includes('168+'), false)
     assert.equal(chinese.meta.description.includes('crypto'), false)
     assert.equal(chinese.meta.description.includes('加密'), false)
-    for (const name of ['GPT', 'Claude', 'Gemini', 'DeepSeek', 'Qwen', 'Midjourney', 'Veo', 'Kling']) {
-      assert.equal(chinese.meta.description.includes(name), true, name)
-    }
   })
 
   it('does not tell readers the current default branch lacks the bundle', () => {

@@ -1,8 +1,6 @@
 # OpenAny MCP
 
-One MCP endpoint for keyword research, Xiaohongshu and Douyin posts, email finding, token prices, and AI models. Browse and price-check free; usage-based execution.
-
-OpenAny is a B2A (business to agent) gateway for resources and services, operated by Alephant AI LLC in San Francisco. Connect your agent to discover models and APIs, inspect their requirements and execute supported calls through one MCP endpoint.
+OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription.
 
 Discover APIs for search, social content, crypto, company data, finance, legal research and weather, alongside models for chat, reasoning, image, video and audio generation.
 

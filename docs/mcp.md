@@ -1,8 +1,6 @@
 # OpenAny MCP 接入
 
-一个入口，让 agent 去查搜索词、小红书或抖音、找邮箱、看币价、调用模型。浏览和查价免费，执行按次付费.
-
-OpenAny 是由旧金山 Alephant AI LLC 运营的 B2A（business to agent）资源与服务网关。通过一个 MCP 端点，你的 Agent 可以发现模型和 API、查看使用要求，并执行受支持的调用。
+OpenAny 是 B2A（Business-to-Agent）网关，连接 AI Agent 与模型、数据 API 和工具。一个 API Key、一个共享余额，通过 MCP 或 REST 即可接入，让 Agent 获取完成实际任务所需的能力。按使用付费，无需订阅 OpenAny 月费套餐。
 
 可发现的 API 涵盖搜索、社交内容、加密货币、企业数据、金融、法律检索和天气；模型涵盖对话、推理、图像、视频及音频生成。
 

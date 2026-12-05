@@ -1,6 +1,6 @@
 # MCP tool annotations
 
-The B2A (business to agent) gateway. One MCP endpoint for data APIs (social, SEO, crypto, company, finance, legal) and AI models (GPT, Claude, Gemini, DeepSeek, Qwen, Midjourney, Veo, Kling). Browse free; usage-based calls. The lite server (`/` and `/mcp-lite`) advertises these hints on `tools/list`. Each per-API tool on `/mcp` uses the same execution hints as `run_api`, with `title` and `annotations.title` set to that catalog entry's title.
+OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription. The lite server (`/` and `/mcp-lite`) advertises these hints on `tools/list`. Each per-API tool on `/mcp` uses the same execution hints as `run_api`, with `title` and `annotations.title` set to that catalog entry's title.
 
 | Tool | title | readOnlyHint | destructiveHint | idempotentHint | openWorldHint | Justification |
 | --- | --- | --- | --- | --- | --- | --- |

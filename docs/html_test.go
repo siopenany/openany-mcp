@@ -64,7 +64,7 @@ func TestGuideLinksCopyAndDisclosureBoundaries(t *testing.T) {
 			t.Fatal("plain text lost content or leaked presentation", lang)
 		}
 		if lang == "en" {
-			const hook = "One MCP endpoint for keyword research, Xiaohongshu and Douyin posts, email finding, token prices, and AI models. Browse and price-check free; usage-based execution."
+			const hook = "OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools."
 			if !strings.Contains(body, hook) {
 				t.Fatal("english guide lost the routing hook")
 			}

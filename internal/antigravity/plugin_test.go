@@ -22,7 +22,8 @@ import (
 // MCP server fields: https://antigravity.google/docs/mcp/
 const (
 	officialLogoSHA256 = "3c38d8ccb36e2eac46c7f024852559c12d35727e6bc116880b626f3f1c333ef4"
-	tagline            = "The B2A (business to agent) gateway"
+	shortDescription   = "OpenAny — The B2A Gateway. Give your agent access to models, data APIs, and tools to get real work done."
+	fullIntro          = "OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription."
 	endpoint           = "https://mcp.openany.si"
 	placeholderHeader  = "Bearer ${OPENANY_API_KEY}"
 )
@@ -78,11 +79,8 @@ func TestPluginManifestMatchesOfficialSchema(t *testing.T) {
 		t.Fatal("marketplace name must be lowercase kebab-case")
 	}
 	description := doc["description"].(string)
-	if !strings.HasPrefix(description, tagline) {
-		t.Fatal("description must start with the tagline")
-	}
-	if n := len(description); n < 120 || n > 160 {
-		t.Fatalf("description length %d, marketplace recommendation is 120-160", n)
+	if description != shortDescription {
+		t.Fatal("description must be the official one-line intro")
 	}
 	if doc["version"] != "0.1.0" || doc["license"] != "MIT" {
 		t.Fatal("version or license")
@@ -179,7 +177,7 @@ func TestPluginReadmeDocumentsInstallAndAuth(t *testing.T) {
 	root := repoRoot(t)
 	readme := string(readRepoFile(t, root, ".antigravity-plugin/README.md"))
 	for _, phrase := range []string{
-		tagline,
+		fullIntro,
 		endpoint,
 		"agy plugin install .",
 		"agy plugin validate .",
