@@ -8,6 +8,8 @@ OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models
 
 Add one MCP endpoint, https://mcp.openany.si, and your agent can find and use data APIs and AI models.
 
+Read [AGENT.md](AGENT.md) for the current task-oriented guide, prominent MCP URL, generic setup steps and operation-specific API key requirements. Public discovery does not require a key; gateway execution, including free calls made with `run_api`, requires the caller's OpenAny API key.
+
 APIs cover social and content (Xiaohongshu / 小红书 / RedNote, Douyin / 抖音 / TikTok China, Weibo / 微博, international TikTok, X/Twitter, Instagram, and YouTube), SEO, search and scraping (DataForSEO, Serper, Tavily), crypto and on-chain data (CoinGecko, DefiLlama, DexScreener, Hyperliquid, Polymarket), company and lead data (Hunter, Crustdata, QCC), finance and macro (FRED, Financial Datasets), and legal (PKULaw).
 
 Models include chat and reasoning (GPT, Claude, Gemini, DeepSeek, Qwen, Kimi, GLM, MiniMax), image (Midjourney, FLUX, Nano Banana, Seedream, GPT Image), video (Veo, Kling, Seedance, Hailuo, Wan) and audio.

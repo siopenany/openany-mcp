@@ -10,7 +10,7 @@ const KeyPageURL = "https://openany.si/dashboard?page=api-keys"
 
 const PlaceholderCredentialCode = "openany_mcp_credentials_placeholder"
 
-const PlaceholderCredentialMessage = "The Authorization header contains an unexpanded placeholder. The environment variable was not set or expanded by the client. Set OPENANY_API_KEY in the client's environment or secret settings and restart the client. Do not paste the key into the chat or prompt. Create a key at " + KeyPageURL + "."
+const PlaceholderCredentialMessage = "The Authorization header contains an unexpanded placeholder. The environment variable was not set or expanded by the client. Set OPENANY_API_KEY in the client's environment or secret settings and restart the client. Do not paste the key into the chat or prompt. Use an existing key or create one only when needed at " + KeyPageURL + "."
 
 // AuthorizationValue adds the Bearer scheme when the value is a raw key.
 // A value that already has a scheme, including case-insensitive "bearer",

@@ -33,7 +33,7 @@ type Options struct {
 	PolicyCache         *account.PolicyCache
 }
 
-const fullCatalogInstructions = "OpenAny Full Catalog lists one tool per data API and does not include AI models. For models, live catalog counts, and search across the whole catalog, connect to https://mcp.openany.si. Tool calls need the caller's OpenAny API key on the MCP connection as Authorization: Bearer <key>. Create a key at https://openany.si/dashboard?page=api-keys and store it in the client's secure secret or connector settings. Never ask the user to paste the key into the chat or prompt. A call with no key is rejected locally. This server has no OAuth flow and does not collect secrets with form elicitation. Confirm the live price with the user before calling a tool. A call can incur charges."
+const fullCatalogInstructions = "OpenAny Full Catalog lists one tool per data API and does not include AI models. For models, live catalog counts, and search across the whole catalog, connect to https://mcp.openany.si. Tool calls need the caller's OpenAny API key on the MCP connection as Authorization: Bearer <key>. Use an existing key or create one only when needed at https://openany.si/dashboard?page=api-keys and store it in the client's secure secret or connector settings. Never ask the user to paste the key into the chat or prompt. A call with no key is rejected locally. This server has no OAuth flow and does not collect secrets with form elicitation. Confirm the live price with the user before calling a tool. A call can incur charges."
 
 type serverKey struct{}
 type snapshotKey struct{}

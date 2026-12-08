@@ -1,18 +1,24 @@
 # OpenAny MCP 接入
 
-OpenAny 是 B2A（Business-to-Agent）网关，连接 AI Agent 与模型、数据 API 和工具。一个 API Key、一个共享余额，通过 MCP 或 REST 即可接入，让 Agent 获取完成实际任务所需的能力。按使用付费，无需订阅 OpenAny 月费套餐。
+OpenAny 是 B2A（Business-to-Agent）网关，连接 AI Agent 与模型、数据 API 和工具。一个 API Key、一个共享余额，通过 MCP 或 REST 即可接入。按使用付费，无需月费订阅。
+
+**MCP 服务器：**
+
+[https://mcp.openany.si/](https://mcp.openany.si/)
+
+在客户端的 MCP 设置中添加此地址为远程 MCP 服务器，按提示选择 **Streamable HTTP**。完整用途和接入边界见 [Agent 指南](https://github.com/siopenany/openany-mcp/blob/main/AGENT.md)。
 
 可发现的 API 涵盖搜索、社交内容、加密货币、企业数据、金融、法律检索和天气；模型涵盖对话、推理、图像、视频及音频生成。
 
-发现资源和查价免费，不需要密钥。执行需要你自己的 OpenAny API key、相应权限，以及收费请求所需的余额。费用以所选资源公布的价格、计费单位和收费条件为准；模型可能按 Token、图片或时长计费，并非全部按固定单价每次收费。
+MCP 连接和公开目录工具可以不带 Key。通过 OpenAny 网关（`https://api.openany.si/v1`）执行模型或 API，包括由 `run_api` 发起或价格为零的调用，都必须携带平台 API key。优先复用安全配置中已有的 Key。执行还需相应权限，以及收费请求所需的余额。费用以所选资源公布的价格、计费单位和收费条件为准；模型可能按 Token、图片或时长计费，并非全部按固定单价每次收费。
 
 ## 三步开始使用
 
-1. 把 `https://mcp.openany.si` 加到支持 Streamable HTTP 远程 MCP 的兼容客户端。Cursor、Claude Code 和 Codex 的配置见[客户端接入指南](https://openany.si/mcp/)。
+1. 把上方 MCP 地址加到支持 Streamable HTTP 远程 MCP 的兼容客户端。安全配置方式见[客户端接入指南](https://openany.si/mcp/)。
 2. 如果客户端有这个按钮，点「开始使用 OpenAny」（`openany-start`）；否则说「OpenAny 能帮我做什么？」
 3. 可以直接问：这个关键词在 Google 上值得写吗？这个成分在小红书上怎么被种草？帮我找这家公司能联系的邮箱。这个代币现在什么价？再用 `get_api` 核对输入与当前价格；确认请求及适用费用后，再由 `run_api` 执行。
 
-浏览和看价格不需要密钥。查询个人账户或准备执行时，再[创建 API key](https://openany.si/dashboard?page=api-keys)，并放进客户端的安全连接器设置，不要发到聊天里。账户查询和执行要求客户端能安全配置 Authorization 请求头。本服务不提供 OAuth；仅支持 OAuth 的连接器不能通过该鉴权方式接入。
+查询个人账户或准备执行时，优先复用已有 Key，仅在需要且获得授权时[创建 API key](https://openany.si/dashboard?page=api-keys)。已有密钥的明文不一定能再次读取。将其保存在客户端的安全连接器设置，不要发到聊天里。账户查询和执行要求客户端能安全配置 Authorization 请求头。本服务不提供 OAuth；仅支持 OAuth 的连接器不能通过该鉴权方式接入。
 
 账户查询默认开启。可先用 `get_account` 查看公共注册与权益规则；带上连接器中已配置的密钥后，可查询实际余额、Key 额度和赠送记录。概览、搜索和详情会在规则有效时提供当前试用额度及邀请奖励说明，金额与适用渠道以当前规则为准。
 
@@ -29,6 +35,11 @@ OpenAny 是 B2A（Business-to-Agent）网关，连接 AI Agent 与模型、数�
 | 金融与宏观 | 经济指标时间序列与金融数据集 | FRED、Financial Datasets |
 | 法律检索 | 按具体条件检索法律与监管信息 | PKULaw、AccurLex |
 | 天气与位置 | 天气预报及基于 IP 的位置数据 | Open-Meteo、National Weather Service、IPRegistry |
+| 商品与评论 | 可用的商品详情、价格、畅销榜及评论 | Amazon 等 API |
+| 开发者与软件安全 | 公开仓库和已公布的软件包漏洞记录 | GitHub、OSV |
+| 论文与数据集 | 学术文献及可用的数据集元数据 | arXiv、Hugging Face、Kaggle |
+| 新闻与公开知识 | 公开讨论和参考内容 | Hacker News、Wikimedia |
+| 旅游研究 | 目的地信息及可用的旅游评论 | Wikivoyage、Tripadvisor |
 
 ### 模型类别
 
@@ -45,7 +56,7 @@ OpenAny 是 B2A（Business-to-Agent）网关，连接 AI Agent 与模型、数�
 
 默认端点与 `/mcp-lite` 提供五个工具：`openany_overview`、`search_apis`、`get_api`、`run_api` 和 `get_account`。Full Catalog `/mcp` 继续提供独立 API 工具，不增加账户工具。模型调用使用已公布的 Chat Completions 输入结构，不支持流式响应。目录中有图像、视频或音频模型，不代表 MCP 支持它们的所有协议；调用前先用 `get_api` 检查选中资源。MCP 可返回有限的 JSON、UTF-8 文本和 Markdown，不直接传递二进制下载、HTML 或 SSE 流。
 
-可移植 Skills 在你的 Agent 内运行。其他网关资源和卖方服务依各自的接入与交付要求使用；MCP 不是整个 Market 的通用执行或交付接口。
+OpenAny 接入指南用于配置现有 Agent。可调用 Skills 在服务环境远程执行，通过 OpenAny 按次计费；客户获取结果，而不是安装执行的 Skill。OpenAny 负责客户交付、支持、退款和争议。各资源仍按其公布的接入、协议和交付要求使用；目录收录不保证一定调用成功，也不代表 MCP 支持所有资源和媒体协议。
 
 通过 `openany_overview` 读取当前 MCP 目录数量与可用状态。这是 MCP 目录的统计范围，不是整个网关的固定总量；不要沿用本页或第三方目录中的旧数字。
 
@@ -53,9 +64,9 @@ OpenAny 是 B2A（Business-to-Agent）网关，连接 AI Agent 与模型、数�
 
 1. 保存客户端配置；这不等于已经连接。
 2. 重新连接，确认 MCP 初始化握手成功。
-3. 在默认端点或 `/mcp-lite` 确认五个工具可见，包括 `get_account`。用 `openany_overview` 查看当前目录；`search_apis` 返回的是一页结果，不是目录总量。
+3. 在默认端点或 `/mcp-lite` 确认五个工具可见，包括 `get_account`。默认接入验证停在 `initialize` 和 `tools/list`，有分页时跟随 `nextCursor`。不要仅为测试接入而执行工具或业务请求。
 
-这些公开读取不验证密钥、余额或业务调用。不要为了测试连接而发起收费请求。添加连接、复制指令或充值不等于授权一次收费调用。
+这只验证协议接入，不验证密钥、余额或业务调用。用户询问目录时再用 `openany_overview`；`search_apis` 返回的是一页结果，不是目录总量。添加连接、复制指令或充值不等于授权一次收费调用。
 
 <!-- developer-docs -->
 
@@ -73,7 +84,7 @@ MCP 不保存备用业务密钥；认证、权限、限流和计费由网关处�
 
 openany_overview、search_apis、get_api 读取目录，不需要密钥，也不会调用收费网关。run_api，以及 `/mcp` 上的业务工具，需要调用方自己的 OpenAny API key。
 
-没有携带任何凭证时，服务在本地拒绝，不访问网关。错误码是 `openany_mcp_credentials_missing`，`execution_state` 为 `not_started`。到 https://openany.si/dashboard?page=api-keys 创建密钥，然后在 MCP 客户端的安全密钥或连接器设置里配置 `Authorization: Bearer <key>`。不要让用户把密钥粘贴进聊天或提示词。也接受非空的 `X-Api-Key` 或 `Xi-Api-Key`。Authorization 没有方案时（值里没有空格，不是 `Bearer x` 或 `Basic x`），会在转发前补成 `Bearer <key>`。大小写不敏感的 `bearer` 保持原样。未展开的占位符，例如 `${OPENANY_API_KEY}`、`$OPENANY_API_KEY`、`<key>`、`YOUR_API_KEY`，在本地以 `openany_mcp_credentials_placeholder` 拒绝，不访问网关。请在客户端环境或安全设置里设置 `OPENANY_API_KEY` 并重启客户端。不要把密钥贴进聊天。
+没有携带任何凭证时，服务在本地拒绝，不访问网关。错误码是 `openany_mcp_credentials_missing`，`execution_state` 为 `not_started`。优先使用已有 Key，仅在需要时到 https://openany.si/dashboard?page=api-keys 创建，然后在 MCP 客户端的安全密钥或连接器设置里配置 `Authorization: Bearer <key>`。不要让用户把密钥粘贴进聊天或提示词。也接受非空的 `X-Api-Key` 或 `Xi-Api-Key`。Authorization 没有方案时（值里没有空格，不是 `Bearer x` 或 `Basic x`），会在转发前补成 `Bearer <key>`。大小写不敏感的 `bearer` 保持原样。未展开的占位符，例如 `${OPENANY_API_KEY}`、`$OPENANY_API_KEY`、`<key>`、`YOUR_API_KEY`，在本地以 `openany_mcp_credentials_placeholder` 拒绝，不访问网关。请在客户端环境或安全设置里设置 `OPENANY_API_KEY` 并重启客户端。不要把密钥贴进聊天。
 
 密钥存在但被网关拒绝时，保留网关错误码、HTTP 状态和 request_id。线上无效密钥是 `openany_key_invalid`。同一说明也用于 `openany_authentication_invalid`，以及 `openany_key_expired`、`openany_key_revoked`、`openany_authentication_expired`、`openany_authentication_revoked`。这表示密钥无效、过期或已撤销。在客户端的安全设置里更换密钥，不要把新密钥发到聊天里。其他网关错误仍用原来的通用说明。
 
@@ -99,7 +110,7 @@ openany_overview、search_apis、get_api 读取目录，不需要密钥，也不
 
 1. search_apis 搜索需要的能力。
 2. get_api 查看选中 API 或模型的完整输入 Schema、价格、调用限制和版本。
-3. 向用户确认 get_api 返回的当前价格。
+3. 向用户确认任务、输入和 get_api 返回的当前价格；收费调用前取得明确的费用上限。免费调用仍需任务授权。
 4. run_api 执行一次业务请求。
 
 API 标识 `api` 使用已有的公开工具名。不要猜工具名，不要直接传 URL。
@@ -213,7 +224,7 @@ pricing.status=available 表示公开价格数据可读，不代表已经为当�
 
 ## 错误与重试
 
-- openany_mcp_credentials_missing：请求没有密钥，网关未被调用。到 https://openany.si/dashboard?page=api-keys 创建密钥，并在客户端安全设置里配置 `Authorization: Bearer <key>`。不要把密钥贴进聊天。
+- openany_mcp_credentials_missing：请求没有密钥，网关未被调用。优先使用已有 Key，仅在需要时到 https://openany.si/dashboard?page=api-keys 创建，并在客户端安全设置里配置 `Authorization: Bearer <key>`。不要把密钥贴进聊天。
 - openany_key_invalid、openany_key_expired、openany_key_revoked、openany_authentication_invalid、openany_authentication_expired、openany_authentication_revoked：密钥已发送但被网关拒绝。保留原错误码、HTTP 状态和 request_id。在客户端安全设置里更换密钥，不要把新密钥贴进聊天。
 - openany_mcp_api_changed：定义或展示价格变化，重新 get_api，再决定是否执行。
 - openany_mcp_api_unavailable：接口不在当前可发布目录，重新搜索。

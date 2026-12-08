@@ -1,18 +1,24 @@
 # OpenAny MCP
 
-OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription.
+OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions.
+
+**MCP server:**
+
+[https://mcp.openany.si/](https://mcp.openany.si/)
+
+Add this URL as a remote MCP server in your client's MCP settings. Select **Streamable HTTP** if prompted. The [full Agent guide](https://github.com/siopenany/openany-mcp/blob/main/AGENT.md) covers the task-oriented use cases and setup boundaries.
 
 Discover APIs for search, social content, crypto, company data, finance, legal research and weather, alongside models for chat, reasoning, image, video and audio generation.
 
-Discovery and price checks are free and need no key. Execution requires your OpenAny API key, applicable permissions and sufficient balance for chargeable requests. Calls follow the selected resource's published price, billing unit and charge conditions; model pricing may be per token, image or duration rather than a fixed price per call.
+MCP connection and public catalog tools can be used without a key. Model and API execution through the OpenAny gateway (`https://api.openany.si/v1`) requires your OpenAny API key, including calls made with `run_api` and calls whose price is zero. Reuse an existing key in secure client settings. Execution also needs applicable permissions and sufficient balance for chargeable requests. Charges follow the selected resource's published price, billing unit and conditions; model pricing may be per token, image or duration rather than a fixed price per call.
 
 ## Get started in 3 steps
 
-1. Add `https://mcp.openany.si` to a compatible client that supports remote MCP over Streamable HTTP. Follow the [client configuration guide](https://openany.si/mcp/) for Cursor, Claude Code or Codex.
+1. Add the MCP URL above to a compatible client that supports remote MCP over Streamable HTTP. Follow the [client configuration guide](https://openany.si/mcp/) for your client's secure configuration.
 2. Click "Get started with OpenAny" (`openany-start`) if your client shows it, or say "What can OpenAny do for me?"
 3. Ask something you can use right away, such as "Is this keyword worth writing?", "How is this being discussed on Xiaohongshu?", "Find emails for this company domain.", or "What is the price of this token?". Then inspect inputs and the current price with `get_api`, and confirm the request and applicable charges before `run_api` executes it.
 
-Browsing and pricing need no key. [Get an API key](https://openany.si/dashboard?page=api-keys) when you want to check your account or execute, and keep it in the client's secure connector settings, never in chat. Authenticated account reads and execution need a client that can securely send the Authorization header. This server has no OAuth flow; OAuth-only connectors cannot use that authentication method here.
+For personal account reads or execution, reuse an existing key; [create a key](https://openany.si/dashboard?page=api-keys) only when needed and authorized. An existing secret may not be readable again. Keep it in the client's secure connector settings, never in chat. Authenticated account reads and execution need a client that can securely send the Authorization header. This server has no OAuth flow; OAuth-only connectors cannot use that authentication method here.
 
 Account lookup is enabled by default. Use `get_account` for public registration and benefit rules without a key, or for your actual balance, key allowance and recorded signup credit with the key configured on the connection. Overview, search and detail responses include current trial-credit and referral terms when the policy is fresh. Amounts and eligible channels follow the current rules.
 
@@ -29,6 +35,11 @@ Account lookup is enabled by default. Use `get_account` for public registration 
 | Finance & macro | Economic series and financial datasets | FRED, Financial Datasets |
 | Legal research | Legal and regulatory information for a specified query | PKULaw, AccurLex |
 | Weather & location | Forecasts and IP-based location data | Open-Meteo, National Weather Service, IPRegistry |
+| Products & reviews | Available product details, prices, bestsellers and reviews | Amazon and related APIs |
+| Developer & software security | Public repositories and published package vulnerability records | GitHub, OSV |
+| Papers & datasets | Scholarly works and available dataset metadata | arXiv, Hugging Face, Kaggle |
+| News & public knowledge | Public discussions and reference content | Hacker News, Wikimedia |
+| Travel research | Destination information and available travel reviews | Wikivoyage, Tripadvisor |
 
 ### Model categories
 
@@ -45,7 +56,7 @@ These are examples, not an exhaustive list or a promise that every provider prod
 
 The default server and `/mcp-lite` expose five tools: `openany_overview`, `search_apis`, `get_api`, `run_api` and `get_account`. Full Catalog `/mcp` continues to expose individual API tools, without an account tool. Model calls use the published Chat Completions input shape, without streaming. An image, video or audio listing does not imply that every protocol is supported through MCP. Inspect `get_api` for the selected resource before calling it. MCP carries finite JSON, UTF-8 text and Markdown responses, not binary downloads, HTML or SSE streams.
 
-Portable skills run in your agent. Other gateway resources and seller services follow their own access and delivery requirements; MCP is not a universal execution or delivery interface for the entire Market.
+The OpenAny connection guide configures your existing agent. Callable Skills execute remotely in the service environment and are billed per call through OpenAny; customers receive results, not installable Skills. OpenAny handles customer delivery, support, refunds and disputes. Each resource retains its published access, protocol and delivery requirements; catalog presence does not guarantee successful execution or universal MCP/media support.
 
 Use `openany_overview` for current MCP catalog counts and availability flags. These are MCP catalog counts, not a fixed total for the whole gateway. Do not reuse old numbers from this page or third-party listings.
 
@@ -53,9 +64,9 @@ Use `openany_overview` for current MCP catalog counts and availability flags. Th
 
 1. Save the client configuration. This alone does not prove a connection.
 2. Reconnect and confirm that MCP initialization succeeds.
-3. Confirm the five tools, including `get_account`, appear on the default endpoint or `/mcp-lite`. Read `openany_overview` for the current catalog; `search_apis` returns a page, not the catalog total.
+3. Confirm the five tools, including `get_account`, appear on the default endpoint or `/mcp-lite`. Default setup verification stops at `initialize` and `tools/list`; follow `nextCursor` if paginated. Do not execute a tool or business call just to test setup.
 
-These public reads do not validate your key, balance or a business call. Do not run a chargeable request just to test a connection. Adding a server, copying instructions or adding credits does not authorize a paid call.
+This verifies protocol access, not your key, balance or a business call. When the user asks about the catalog, use `openany_overview`; `search_apis` returns a page, not the catalog total. Adding a server, copying instructions or adding credits does not authorize a paid call.
 
 <!-- developer-docs -->
 
@@ -73,7 +84,7 @@ MCP does not store a fallback business key. Authentication, permission, rate lim
 
 `openany_overview`, `search_apis`, and `get_api` read the catalog. They do not need a key and they do not call the paid gateway. `run_api`, and the business tools on `/mcp`, need the caller's own OpenAny API key.
 
-When the request has no credential at all, the server rejects it locally and does not call the gateway. The error code is `openany_mcp_credentials_missing` and `execution_state` is `not_started`. Create a key at https://openany.si/dashboard?page=api-keys, then set `Authorization: Bearer <key>` in the MCP client's secure secret or connector settings. Do not ask the user to paste the key into the chat or prompt. A non-empty `X-Api-Key` or `Xi-Api-Key` is also accepted. An Authorization value with no scheme, such as the raw key alone, is sent as `Bearer <key>`. `bearer` in any case is left as sent. An unexpanded placeholder such as `${OPENANY_API_KEY}`, `$OPENANY_API_KEY`, `<key>`, or `YOUR_API_KEY` is rejected locally as `openany_mcp_credentials_placeholder` and is not forwarded. Set `OPENANY_API_KEY` in the client environment or secret settings and restart the client. Do not paste the key into chat.
+When the request has no credential at all, the server rejects it locally and does not call the gateway. The error code is `openany_mcp_credentials_missing` and `execution_state` is `not_started`. Use an existing key or create one only when needed at https://openany.si/dashboard?page=api-keys, then set `Authorization: Bearer <key>` in the MCP client's secure secret or connector settings. Do not ask the user to paste the key into the chat or prompt. A non-empty `X-Api-Key` or `Xi-Api-Key` is also accepted. An Authorization value with no scheme, such as the raw key alone, is sent as `Bearer <key>`. `bearer` in any case is left as sent. An unexpanded placeholder such as `${OPENANY_API_KEY}`, `$OPENANY_API_KEY`, `<key>`, or `YOUR_API_KEY` is rejected locally as `openany_mcp_credentials_placeholder` and is not forwarded. Set `OPENANY_API_KEY` in the client environment or secret settings and restart the client. Do not paste the key into chat.
 
 When a key is present and the gateway rejects it, the gateway code, HTTP status, and request_id stay as returned. A live invalid key is `openany_key_invalid`. The same guidance also covers `openany_authentication_invalid`, `openany_key_expired`, `openany_key_revoked`, `openany_authentication_expired`, and `openany_authentication_revoked`. The key is invalid, expired, or revoked. Replace it in the client's secure settings. Do not send a new key into the chat. Other gateway errors keep the generic message.
 
@@ -99,7 +110,7 @@ When the user asks what OpenAny offers, call openany_overview first. Present dat
 
 1. search_apis for the capability.
 2. get_api for the selected API or model's input schema, price, limits, and version.
-3. Confirm the current price from get_api with the user.
+3. Confirm the task, inputs and current price from get_api with the user; obtain an approved spending limit before a chargeable call. A free call still needs task authorization.
 4. run_api once.
 
 The `api` identifier is an existing public tool name. Do not guess a name and do not pass a URL.
@@ -213,7 +224,7 @@ pricing.status=available means the public price data can be read. It is not a qu
 
 ## Errors and retries
 
-- openany_mcp_credentials_missing: the request had no key, and the gateway was not called. Create a key at https://openany.si/dashboard?page=api-keys and set `Authorization: Bearer <key>` in the client's secure settings. Do not paste the key into chat.
+- openany_mcp_credentials_missing: the request had no key, and the gateway was not called. Use an existing key or create one only when needed at https://openany.si/dashboard?page=api-keys and set `Authorization: Bearer <key>` in the client's secure settings. Do not paste the key into chat.
 - openany_key_invalid, openany_key_expired, openany_key_revoked, openany_authentication_invalid, openany_authentication_expired, openany_authentication_revoked: a key was sent and the gateway rejected it. The original code, HTTP status, and request_id are kept. Replace it in the client's secure settings. Do not paste a new key into chat.
 - openany_mcp_api_changed: the definition or displayed price changed. Call get_api again, then decide whether to execute.
 - openany_mcp_api_unavailable: the API is not in the current published catalog. Search again.

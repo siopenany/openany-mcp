@@ -64,7 +64,7 @@ func TestGuideLinksCopyAndDisclosureBoundaries(t *testing.T) {
 			t.Fatal("plain text lost content or leaked presentation", lang)
 		}
 		if lang == "en" {
-			const hook = "OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools."
+			const hook = "OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance."
 			if !strings.Contains(body, hook) {
 				t.Fatal("english guide lost the routing hook")
 			}
