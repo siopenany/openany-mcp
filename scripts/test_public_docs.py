@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ENDPOINT = "https://mcp.openany.si"
 RECOMMENDED = "https://mcp.openany.si"
 FULL_CATALOG = "https://mcp.openany.si/mcp"
-REGISTRY_DESCRIPTION = "B2A gateway: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls."
+REGISTRY_DESCRIPTION = "The B2A Gateway: AI models and data APIs for SEO, social, crypto, leads. One key, pay per use."
+REGISTRY_REMOTE = "https://mcp.openany.si/"
 
 
 class PublicDocsTests(unittest.TestCase):
@@ -27,20 +28,20 @@ class PublicDocsTests(unittest.TestCase):
         self.assertEqual(data["$schema"], "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json")
         self.assertEqual(data["name"], "si.openany/openany")
         self.assertEqual(data["title"], "OpenAny")
-        self.assertEqual(data["version"], "0.1.5")
+        self.assertEqual(data["version"], "0.1.6")
         self.assertEqual(data["description"], REGISTRY_DESCRIPTION)
         self.assertLessEqual(len(data["description"]), 100)
         self.assertEqual(data["websiteUrl"], "https://openany.si")
-        self.assertEqual(data["repository"], {"url": "https://github.com/openanysi/openany-mcp", "source": "github"})
+        self.assertEqual(data["repository"], {"url": "https://github.com/siopenany/openany-mcp", "source": "github"})
         remote, = data["remotes"]
         self.assertEqual(remote["type"], "streamable-http")
-        self.assertEqual(remote["url"], RECOMMENDED)
+        self.assertEqual(remote["url"], REGISTRY_REMOTE)
         header, = remote["headers"]
         self.assertEqual(header["name"], "Authorization")
         self.assertFalse(header["isRequired"])
         self.assertTrue(header["isSecret"])
         self.assertEqual(header["value"], "Bearer {OPENANY_API_KEY}")
-        self.assertEqual(header["description"], "OpenAny API key as Bearer token. Optional for browsing; required for run_api.")
+        self.assertEqual(header["description"], "Optional. No key needed to connect, browse or check prices. Add an OpenAny API key as a Bearer token to run paid calls.")
         variable = header["variables"]["OPENANY_API_KEY"]
         self.assertFalse(variable["isRequired"])
         self.assertTrue(variable["isSecret"])

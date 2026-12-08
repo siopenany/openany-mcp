@@ -52,7 +52,7 @@ class ExposureCopyTests(unittest.TestCase):
         base = json.loads(re.search(r'const serverCardDescription = ("[^"\n]*")', source)[1])
         benefits = json.loads(re.search(r'const serverCardBenefits = ("[^"\n]*")', source)[1])
         self.assertEqual(base, registry["description"])
-        self.assertEqual(registry["version"], "0.1.5")
+        self.assertEqual(registry["version"], "0.1.6")
         for text in [base, benefits]:
             self.assertLessEqual(len(text), 100)
             for keyword in ["SEO", "social", "crypto", "lead", "AI models"]:

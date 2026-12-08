@@ -19,7 +19,7 @@ const serverCardSchemaURL = "https://static.modelcontextprotocol.io/schemas/v1/s
 
 // Published server.json description. Keep this identical to server.json and
 // within the Server Card schema maxLength of 100. Benefits use a separate view.
-const serverCardDescription = "B2A gateway: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls."
+const serverCardDescription = "The B2A Gateway: AI models and data APIs for SEO, social, crypto, leads. One key, pay per use."
 const serverCardBenefits = "SEO, social, crypto and lead APIs plus AI models. Trial and referral terms at openany.si."
 
 const serverCardHeaderDescription = "Anonymous catalog discovery and pricing do not authorize charges. Execution uses a Bearer OpenAny API key from secure client settings. This service uses API keys, not OAuth."
@@ -65,7 +65,7 @@ type serverCardInput struct {
 // openAnyServerCard describes the running https://mcp.openany.si endpoint.
 // name is the published registry name because a Server Card name must be
 // namespaced. version is the live serverInfo version from the lite server
-// (0.1.0), not registry server.json 0.1.5. supportedProtocolVersions matches
+// (0.1.0), not registry server.json 0.1.6. supportedProtocolVersions matches
 // the lite server constructor in lite.go.
 var openAnyServerCard = serverCardDocument{
 	Schema:      serverCardSchemaURL,

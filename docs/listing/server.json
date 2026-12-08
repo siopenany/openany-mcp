@@ -2,31 +2,31 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "si.openany/openany",
   "title": "OpenAny",
-  "version": "0.1.5",
-  "description": "B2A gateway: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls.",
+  "version": "0.1.6",
+  "description": "The B2A Gateway: AI models and data APIs for SEO, social, crypto, leads. One key, pay per use.",
   "websiteUrl": "https://openany.si",
   "repository": {
-    "url": "https://github.com/openanysi/openany-mcp",
+    "url": "https://github.com/siopenany/openany-mcp",
     "source": "github"
   },
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.openany.si",
+      "url": "https://mcp.openany.si/",
       "headers": [
         {
-          "name": "Authorization",
-          "description": "OpenAny API key as Bearer token. Optional for browsing; required for run_api.",
-          "isRequired": false,
-          "isSecret": true,
+          "description": "Optional. No key needed to connect, browse or check prices. Add an OpenAny API key as a Bearer token to run paid calls.",
           "value": "Bearer {OPENANY_API_KEY}",
+          "isSecret": true,
           "variables": {
             "OPENANY_API_KEY": {
               "description": "OpenAny API key",
-              "isRequired": false,
-              "isSecret": true
+              "isSecret": true,
+              "isRequired": false
             }
-          }
+          },
+          "name": "Authorization",
+          "isRequired": false
         }
       ]
     }
