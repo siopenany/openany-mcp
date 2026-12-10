@@ -3,6 +3,7 @@
 [![openanysi/openany-mcp MCP server](https://glama.ai/mcp/servers/openanysi/openany-mcp/badges/score.svg)](https://glama.ai/mcp/servers/openanysi/openany-mcp)
 [![OpenAny MCP connector](https://glama.ai/mcp/connectors/si.openany/openany/badges/score.svg)](https://glama.ai/mcp/connectors/si.openany/openany)
 [![M8ven Score](https://m8ven.ai/badge/mcp/openanysi-openany-mcp-a7sgdp?v=4c14c42d78f38b707855d4cae5eb2ec7)](https://m8ven.ai/mcp/openanysi-openany-mcp-a7sgdp?s=readme)
+[![Stormproof](https://stormproofmcp.com/badge/openany.svg)](https://stormproofmcp.com/servers/openany)
 
 OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription.
 
