@@ -26,6 +26,12 @@ func intentFixture(t *testing.T) *Discovery {
 		{"demo_company_profile", "Company profile", "Company business information", "company-data", "company-data"},
 		{"demo_company_delete", "Delete company", "Delete a company record", "company-data", "company-data"},
 		{"weather_forecast", "Weather forecast", "Weather for a city", "forecast", "weather"},
+		{"organic_results", "Google organic search results", "SERP positions by keyword", "organic", "search"},
+		{"keyword_demand", "Google Ads keyword search volume", "Monthly demand by region", "volume", "search"},
+		{"hunter_verify", "Email verifier", "Verify one email address", "verify", "leads"},
+		{"hunter_domain", "Domain search", "Find email addresses at a company domain", "domain", "leads"},
+		{"video_lookup", "YouTube video search", "Search videos by topic", "videos", "social"},
+		{"video_thread", "YouTube comments", "List comments on a video", "comments", "social"},
 	} {
 		r := fixture(tc.name)
 		r.APIID, r.Name, r.Description = tc.name, tc.title, tc.description
@@ -76,6 +82,33 @@ func TestBusinessIntentSearchCases(t *testing.T) {
 			r, err := d.Search(tc.query, "", 5, "")
 			if err != nil || len(r.Results) == 0 || r.Results[0].API != tc.want {
 				t.Fatalf("want top result %s, got %+v, %v", tc.want, r.Results, err)
+			}
+		})
+	}
+}
+
+func TestBuyerTasksChooseDistinctReadOperations(t *testing.T) {
+	d := intentFixture(t)
+	filtered, err := d.SearchFiltered(SearchQuery{Query: "谷歌关键词搜索量", Provider: "hunter", Kind: "api", Limit: 5})
+	if err != nil || filtered.Total != 0 {
+		t.Fatal("task matching bypassed a provider filter", filtered, err)
+	}
+	for _, tc := range []struct{ query, want string }{
+		{"这个关键词在谷歌每月有多少人搜", "keyword_demand"},
+		{"帮我查一下谷歌关键词搜索量", "keyword_demand"},
+		{"谷歌自然搜索结果排名", "organic_results"},
+		{"Where does my site rank on Google?", "organic_results"},
+		{"How many searches per month for this keyword?", "keyword_demand"},
+		{"按公司域名找邮箱", "hunter_domain"},
+		{"验证工作邮箱能否收信", "hunter_verify"},
+		{"Is this work email valid?", "hunter_verify"},
+		{"查询油管视频评论", "video_thread"},
+		{"在油管搜视频", "video_lookup"},
+	} {
+		t.Run(tc.query, func(t *testing.T) {
+			r, err := d.Search(tc.query, "", 5, "")
+			if err != nil || len(r.Results) == 0 || r.Results[0].API != tc.want {
+				t.Fatalf("want %s first, got %d results: %v", tc.want, len(r.Results), err)
 			}
 		})
 	}

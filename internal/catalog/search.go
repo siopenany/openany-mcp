@@ -72,9 +72,8 @@ type searchCursor struct {
 	Read                                                                 bool
 }
 
-// intent-v5 stops treating input-only "chat" and the shared chat-completions
-// path as a chat-task hit, so image and video models no longer outrank text LLMs.
-const searchRankingVersion = "intent-v5"
+// Query normalization changes invalidate cursors created under the old ranking.
+const searchRankingVersion = "intent-v6"
 
 func digest(v any) string {
 	b, _ := json.Marshal(v)
@@ -120,7 +119,22 @@ func lexical(s string) string {
 	}
 	return strings.Join(words, " ")
 }
+
+// Match compound tasks before removing filler words like 搜索. Keep this
+// query-only: display names, raw IDs and provider filters are not rewritten.
+var taskTerms = strings.NewReplacer(
+	"自然搜索结果", " organic results ", "自然排名", " organic ranking ",
+	"搜索量", " volume ", "月搜量", " volume ", "多少人搜", " volume ",
+	"关键词", " keyword ", "关键字", " keyword ", "谷歌", " google ",
+	"搜索排名", " serp ranking ", "排名", " ranking ",
+	"域名", " domain ", "邮箱", " email ", "电子邮件", " email ", "验证", " verify ",
+	"油管", " youtube ", "视频", " video ", "评论", " comments ",
+)
+
 func queryWords(s string) []string {
+	s = taskTerms.Replace(s)
+	// The generic word "search" alone also matches unrelated domain searches.
+	s = strings.ReplaceAll(strings.ToLower(s), "searches per month", "volume")
 	for _, p := range []string{"请帮我", "帮我", "查询一下", "查一下", "获取", "查询", "搜索", "检索", "查看", "某个", "某", "的", "一下", "请"} {
 		s = strings.ReplaceAll(s, p, " ")
 	}
@@ -158,6 +172,16 @@ func containsWord(field, word string) bool {
 func wordMatch(field, word string) int {
 	if containsWord(field, word) {
 		return 2
+	}
+	switch word {
+	case "rank", "ranking", "rankings":
+		if containsWord(field, "serp") || containsWord(field, "rank") || containsWord(field, "ranking") || containsWord(field, "rankings") {
+			return 1
+		}
+	case "valid", "verify":
+		if containsWord(field, "verifier") || containsWord(field, "verification") || containsWord(field, "verify") {
+			return 1
+		}
 	}
 	if word == "latest" {
 		for _, alternative := range []string{"recent", "current", "today", "now", "live"} {
