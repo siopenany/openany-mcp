@@ -14,7 +14,7 @@
 | 公网发现验证 | initialize、tools/list、search_apis、get_api 均返回 HTTP 200；详见 verification.md |
 | 英文材料 | connect.en.md，可用于发布英文 MCP 接入页面 |
 | 现有 Skill | https://openany.si/SKILL.md 已公开，内容主要是 CLI 发现、执行和账户工作流；不能再笼统声称 OpenAny 没有 Skill |
-| 代码仓库 | openanysi/openany-mcp 暂时私有；本轮不作为对外提交链接 |
+| 代码仓库 | [siopenany/openany-mcp](https://github.com/siopenany/openany-mcp) |
 | 许可口径 | 本轮申请托管服务，不声明开源、不选择代码许可证 |
 | 联系邮箱 | 官网公开地址 team@openany.si，可填入提交表单；尚未验证该邮箱接收通知的流程 |
 | Registry 查重 | 官方 API 本轮搜索 openany 返回 0 条；名称尚未注册或保留，发布前复查 |
@@ -76,7 +76,7 @@
 | --- | --- |
 | [connect.en.md](connect.en.md) | 英文托管 MCP 快速接入指南 |
 | [submissions.md](submissions.md) | 网站表单、Issue、PR 条目和说明文案 |
-| [server.json](server.json) | 与根目录 `server.json` 相同，Registry 名称 `si.openany/openany`，版本 0.1.5，地址为 `https://mcp.openany.si` |
+| [server.json](server.json) | 与根目录 `server.json` 相同，Registry 名称 `si.openany/openany`，候选版本 `0.1.6`，地址为 `https://mcp.openany.si/`，需单独发布 |
 | [verification.md](verification.md) | 本轮验证结论及未覆盖范围 |
 | [public-probe.json](public-probe.json) | 无凭证公网发现检查的原始 JSON 记录 |
 

@@ -2,6 +2,7 @@ package mcpserver
 
 import (
 	"crypto/sha256"
+	_ "embed"
 	"encoding/hex"
 	"encoding/json"
 	"net/http"
@@ -10,6 +11,18 @@ import (
 )
 
 const serverCardPath = "/server-card"
+
+// Mirror the website's public discovery document for the root transport.
+// /server-card keeps its distinct registry format and media type.
+//
+//go:embed server-card.json
+var discoveryCardBody []byte
+
+var discoveryCardETag = cardETag(discoveryCardBody)
+
+func isDiscoveryCard(path string) bool {
+	return path == "/.well-known/mcp/server-card.json" || path == "/.well-known/mcp.json"
+}
 
 const serverCardMediaType = "application/mcp-server-card+json"
 
@@ -75,7 +88,7 @@ var openAnyServerCard = serverCardDocument{
 	Description: serverCardDescription,
 	WebsiteURL:  "https://openany.si",
 	Repository: serverCardRepo{
-		URL:    "https://github.com/openanysi/openany-mcp",
+		URL:    "https://github.com/siopenany/openany-mcp",
 		Source: "github",
 	},
 	Remotes: []serverCardRemote{{
@@ -116,8 +129,12 @@ func encodeServerCard(card serverCardDocument) ([]byte, string) {
 	if err != nil {
 		panic(err)
 	}
+	return body, cardETag(body)
+}
+
+func cardETag(body []byte) string {
 	sum := sha256.Sum256(body)
-	return body, `"` + hex.EncodeToString(sum[:]) + `"`
+	return `"` + hex.EncodeToString(sum[:]) + `"`
 }
 
 func serveServerCard(w http.ResponseWriter, r *http.Request, benefits bool) {
@@ -136,12 +153,14 @@ func serveServerCard(w http.ResponseWriter, r *http.Request, benefits bool) {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		return
 	}
-	w.Header().Set("Content-Type", serverCardMediaType)
 	w.Header().Set("Cache-Control", "public, max-age=3600")
-	body, etag := serverCardBody, serverCardETag
-	if benefits {
+	body, etag, mediaType := serverCardBody, serverCardETag, serverCardMediaType
+	if isDiscoveryCard(r.URL.Path) {
+		body, etag, mediaType = discoveryCardBody, discoveryCardETag, "application/json"
+	} else if benefits {
 		body, etag = serverCardBenefitsBody, serverCardBenefitsETag
 	}
+	w.Header().Set("Content-Type", mediaType)
 	w.Header().Set("ETag", etag)
 	if serverCardNoneMatch(r.Header.Get("If-None-Match"), etag) {
 		w.WriteHeader(http.StatusNotModified)

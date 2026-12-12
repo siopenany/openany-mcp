@@ -346,8 +346,15 @@ Its Authorization header is optional. The value is `Bearer {OPENANY_API_KEY}`,
 Browsing does not need the key. `run_api` does.
 
 The registry description is limited to 100 characters, so its wording is
-shorter than the full description above. [`server.json`](server.json) is version `0.1.5`. Its description is exactly `B2A gateway: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls.` The remote URL stays `https://mcp.openany.si`. Local setup does not run
-`mcp-publisher publish`. Publishing `0.1.5` is a separate manual registry step.
+shorter than the full description above. The candidate for `si.openany/openany`
+is version `0.1.6`, with remote URL `https://mcp.openany.si/`. Check the
+[live Registry](https://registry.modelcontextprotocol.io/v0.1/servers/si.openany%2Fopenany/versions/latest)
+separately. Neither local setup nor deploying the server publishes the descriptor.
+
+The Lite server also serves public discovery metadata at
+[`/.well-known/mcp/server-card.json`](https://mcp.openany.si/.well-known/mcp/server-card.json)
+and [`/.well-known/mcp.json`](https://mcp.openany.si/.well-known/mcp.json).
+Use the root transport for MCP requests, not these metadata URLs.
 
 [`glama.json`](glama.json) names the Glama maintainer for this repository.
 

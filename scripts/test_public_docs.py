@@ -47,6 +47,13 @@ class PublicDocsTests(unittest.TestCase):
         self.assertTrue(variable["isSecret"])
         listing = json.loads((ROOT / "docs" / "listing" / "server.json").read_text())
         self.assertEqual(listing, data)
+        for filename in ("README.md", "docs/listing/README.md", "docs/listing/submissions.md"):
+            with self.subTest(filename=filename):
+                text = (ROOT / filename).read_text()
+                self.assertIn(f'`{data["version"]}`', text)
+                self.assertIn(f'`{remote["url"]}`', text)
+                self.assertIn(f'`{data["name"]}`', text)
+        self.assertIn(data["repository"]["url"], (ROOT / "internal/mcpserver/servercard.go").read_text())
         glama = json.loads((ROOT / "glama.json").read_text())
         self.assertEqual(glama["$schema"], "https://glama.ai/mcp/schemas/server.json")
         self.assertEqual(glama["maintainers"], ["ComunionIO"])

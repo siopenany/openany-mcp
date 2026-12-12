@@ -138,7 +138,10 @@ For Skill listings, reuse the public OpenAny workflow only after its repository,
 
 ## Official MCP Registry
 
-The included server.json is `si.openany/openany` version `0.1.5`. The description is `B2A gateway: SEO, social, crypto and lead APIs plus AI models. Browse free; usage-based calls.` The remote URL is `https://mcp.openany.si` (Streamable HTTP, the lite server). The Authorization header is optional. Browsing does not need a key. `run_api` does.
+The candidate [server.json](server.json) is `si.openany/openany` version `0.1.6`.
+Use the descriptor's description and repository URL verbatim. The remote URL is
+`https://mcp.openany.si/` (Streamable HTTP, the Lite server). Public discovery
+is anonymous. Account access and `run_api` require an OpenAny API key.
 
 Follow the official [remote server guide](https://modelcontextprotocol.io/registry/remote-servers) and [authentication guide](https://modelcontextprotocol.io/registry/authentication) to verify `openany.si` through DNS or HTTP ownership proof. Keep publisher signing keys private. This ownership verification is independent of end-user API-key authentication; it does not add OAuth to the MCP service.
 
