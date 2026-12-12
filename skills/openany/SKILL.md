@@ -48,11 +48,11 @@ Do not tell an Antigravity user to leave the key empty because the Cursor sessio
 The server lists five tools by default: `openany_overview`, `search_apis`, `get_api`, `run_api`, and `get_account`.
 
 1. `openany_overview` returns the current catalog snapshot, including counts. Treat those counts as published inventory, not proof of current uptime or successful execution. Do not memorize them or quote them as a fixed catalog size.
-2. `search_apis` finds candidate models and APIs. Do not invent a name.
+2. `search_apis` finds candidate models and APIs. Match the requested output, not just the provider name. Do not invent a name.
 3. `get_api` reads the selected item, including its schema and the price and billing unit shown for that item. A displayed price is not a lock, and it is not a rule for every other listing. Listings can differ in authentication, payment, execution, and delivery.
 4. `get_account` reads public rules without a key or personal account status with the caller's key; it does not execute a business call.
 5. `run_api` only for an item `get_api` returned, on a path that response supports, and only after the user explicitly approves that call. Pass the same `api`, the `api_version` from `get_api`, and `input` that matches `input_schema`.
 
-Asking for that approval is usage guidance. This plugin does not add a technical block that enforces it.
+Reuse an existing OpenAny API key for `run_api`, including free calls. Include extra pages and any separate model usage in the proposed budget. Asking for approval is usage guidance. This plugin does not add a technical block that enforces it.
 
 `run_api` can charge and can have side effects. If its execution or charging state is unknown, do not retry it. Report the result that came back. HTTP success is not proof of the charge.

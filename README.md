@@ -61,7 +61,7 @@ Add this remote server in a client that accepts a top-level `mcpServers` object.
 }
 ```
 
-This block is the lite server. `https://mcp.openany.si/mcp-lite` is the same server. The header above is an optional example.
+This block is the lite server. `https://mcp.openany.si/mcp-lite` is the same server. Omit the header only for public discovery or public account rules. Reuse an existing OpenAny key in secure client settings for personal account reads and all `run_api` calls, including free ones.
 
 ## Tools
 
@@ -69,7 +69,7 @@ This block is the lite server. `https://mcp.openany.si/mcp-lite` is the same ser
 
 - `openany_overview`: Return the current data API count, AI model count, APIs grouped by category, and models grouped by modality. No arguments, and it does not call the paid gateway.
 - `search_apis`: Search the catalog of data APIs and AI models. Use it for keyword or SEO research, social posts or accounts on Xiaohongshu (小红书, RedNote), Douyin (抖音, TikTok China), Weibo (微博), TikTok, X (Twitter), Instagram or YouTube, cryptocurrency prices or on-chain data, lead or company data such as email finding, finance or legal research, or chat, image, video or audio models. Optional filters remain kind (api, model, or all; default all), provider, category, data_platform, data_product or capability. Call `get_api` next, and call `run_api` only after the user confirms the live price.
-- `get_api`: Read one model or API selected from search_apis.
+- `get_api`: Read one model or API selected from search_apis. Check that it returns the requested fields. For example, ranked URLs are not keyword search volume. Include extra pages and model usage in the proposed budget.
 - `get_account`: Enabled by default, read your balance, key allowance, and signup credit without a business call. Without a key, get public rules and setup links.
 - `run_api`: Execute one selected OpenAny API, or send one selected model to chat completions, with the caller's current credentials.
 

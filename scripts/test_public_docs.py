@@ -64,6 +64,17 @@ class PublicDocsTests(unittest.TestCase):
                     self.assertEqual(server["connectionTimeoutMs"], 10000)
                     self.assertEqual(server["requestTimeoutMs"], 30000)
 
+    def test_public_discovery_is_not_authorization_to_execute(self):
+        generic = (ROOT / "examples/generic.md").read_text()
+        for tool in ["openany_overview", "search_apis", "get_api", "get_account", "run_api"]:
+            self.assertIn(f"`{tool}`", generic)
+        self.assertIn("even for a free call", generic)
+        self.assertIn("stop after `initialize` and `tools/list`", generic)
+        self.assertIn("original request ID", generic)
+        skill = (ROOT / "skills/openany/SKILL.md").read_text()
+        self.assertIn("including free calls", skill)
+        self.assertIn("separate model usage", skill)
+
     def test_all_examples_use_confirmed_header_and_never_contain_a_real_key(self):
         files = sorted((ROOT / "examples").iterdir())
         self.assertEqual(len(files), 7)
