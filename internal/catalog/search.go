@@ -73,7 +73,7 @@ type searchCursor struct {
 }
 
 // Query normalization changes invalidate cursors created under the old ranking.
-const searchRankingVersion = "intent-v6"
+const searchRankingVersion = "intent-v7"
 
 func digest(v any) string {
 	b, _ := json.Marshal(v)
@@ -129,12 +129,14 @@ var taskTerms = strings.NewReplacer(
 	"搜索排名", " serp ranking ", "排名", " ranking ",
 	"域名", " domain ", "邮箱", " email ", "电子邮件", " email ", "验证", " verify ",
 	"油管", " youtube ", "视频", " video ", "评论", " comments ",
+	"will it rain", " weather forecast rain ", "会下雨吗", " weather forecast rain ",
+	"serp positions", " serp organic positions ", "google rankings", " google organic rankings ",
 )
 
 func queryWords(s string) []string {
-	s = taskTerms.Replace(s)
+	s = taskTerms.Replace(strings.ToLower(s))
 	// The generic word "search" alone also matches unrelated domain searches.
-	s = strings.ReplaceAll(strings.ToLower(s), "searches per month", "volume")
+	s = strings.ReplaceAll(s, "searches per month", "volume")
 	for _, p := range []string{"请帮我", "帮我", "查询一下", "查一下", "获取", "查询", "搜索", "检索", "查看", "某个", "某", "的", "一下", "请"} {
 		s = strings.ReplaceAll(s, p, " ")
 	}

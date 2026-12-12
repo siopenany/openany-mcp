@@ -36,6 +36,11 @@ func intentFixture(t *testing.T) *Discovery {
 		r := fixture(tc.name)
 		r.APIID, r.Name, r.Description = tc.name, tc.title, tc.description
 		r.ProviderID = strings.Split(tc.name, "_")[0]
+		// These sibling operations have one provider. "keyword" is a task
+		// term, not an explicit preference for a provider named "keyword".
+		if tc.name == "keyword_demand" || tc.name == "organic_results" {
+			r.ProviderID = "dataforseo"
+		}
 		r.PathTemplate, r.PublicPath = "/"+tc.name, "/v1/agent-apis/"+r.ProviderID+"/"+tc.name
 		if strings.HasSuffix(tc.name, "_delete") {
 			r.Method = "DELETE"
@@ -104,6 +109,47 @@ func TestBuyerTasksChooseDistinctReadOperations(t *testing.T) {
 		{"Is this work email valid?", "hunter_verify"},
 		{"查询油管视频评论", "video_thread"},
 		{"在油管搜视频", "video_lookup"},
+		{"Compare Google organic results across two cities", "organic_results"},
+		{"Check my Google rankings for a keyword", "organic_results"},
+		{"Track organic positions in search results", "organic_results"},
+		{"检查谷歌关键词自然排名", "organic_results"},
+		{"查看网站的谷歌搜索排名", "organic_results"},
+		{"SERP positions by keyword", "organic_results"},
+		{"Google Ads monthly search volume", "keyword_demand"},
+		{"How much search volume does this keyword have?", "keyword_demand"},
+		{"Compare keyword demand by region", "keyword_demand"},
+		{"关键字月搜量", "keyword_demand"},
+		{"查一下谷歌广告关键词搜索量", "keyword_demand"},
+		{"Google keyword volume in the US", "keyword_demand"},
+		{"Find email addresses at a company domain", "hunter_domain"},
+		{"Look up contacts by domain", "hunter_domain"},
+		{"按域名搜索公司邮箱", "hunter_domain"},
+		{"查询企业域名关联的邮箱", "hunter_domain"},
+		{"Company email domain search", "hunter_domain"},
+		{"Verify a work email address", "hunter_verify"},
+		{"Check email validity", "hunter_verify"},
+		{"Validate a business email", "hunter_verify"},
+		{"帮我验证电子邮件", "hunter_verify"},
+		{"检查工作邮箱是否有效", "hunter_verify"},
+		{"Find YouTube videos by topic", "video_lookup"},
+		{"Search for YouTube videos about travel", "video_lookup"},
+		{"查询油管视频", "video_lookup"},
+		{"找一下YouTube上的视频", "video_lookup"},
+		{"Read comments under a YouTube video", "video_thread"},
+		{"Summarize YouTube comments", "video_thread"},
+		{"查看油管评论", "video_thread"},
+		{"YouTube视频评论", "video_thread"},
+		{"Weather forecast for Taipei", "weather_forecast"},
+		{"Will it rain in Tokyo?", "weather_forecast"},
+		{"东京会下雨吗", "weather_forecast"},
+		{"查询明天的天气", "weather_forecast"},
+		{"Look up a company profile", "demo_company_profile"},
+		{"查公司工商信息", "demo_company_profile"},
+		{"Find business information for a company", "demo_company_profile"},
+		{"Show me recent AI news", "aihot_agent_latest"},
+		{"最新的AI新闻有哪些", "aihot_agent_latest"},
+		{"Find historical AI news reports", "aihot_history"},
+		{"AI新闻历史记录", "aihot_history"},
 	} {
 		t.Run(tc.query, func(t *testing.T) {
 			r, err := d.Search(tc.query, "", 5, "")
