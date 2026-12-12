@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -161,6 +162,62 @@ func TestServerCard(t *testing.T) {
 	denied.ServeHTTP(goodRec, goodHost)
 	if goodRec.Code != http.StatusOK || goodRec.Header().Get("Content-Type") != serverCardMediaType {
 		t.Fatalf("allowed host status=%d type=%q", goodRec.Code, goodRec.Header().Get("Content-Type"))
+	}
+}
+
+func TestWellKnownDiscoveryCard(t *testing.T) {
+	h := newServerCardHandler(t, Options{LiteEnabled: true, BenefitsEnabled: true, Hosts: []string{"mcp.openany.si"}})
+	disabled := newServerCardHandler(t, Options{})
+	for _, path := range []string{"/.well-known/mcp/server-card.json", "/.well-known/mcp.json"} {
+		request := func(method, etag string) *httptest.ResponseRecorder {
+			req := httptest.NewRequest(method, "https://mcp.openany.si"+path, nil)
+			req.Header.Set("Origin", "https://example.org")
+			req.Header.Set("If-None-Match", etag)
+			req.Header.Set("Authorization", "Bearer test-not-for-publication")
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, req)
+			return rec
+		}
+		get := request("GET", "")
+		if get.Code != 200 || get.Header().Get("Content-Type") != "application/json" || get.Header().Get("Access-Control-Allow-Origin") != "*" ||
+			get.Body.String() != string(discoveryCardBody) || strings.Contains(get.Body.String(), "test-not-for-publication") {
+			t.Fatalf("unexpected public response for %s: status %d", path, get.Code)
+		}
+		var card struct {
+			ServerInfo      struct{ Name, Version string }
+			Transport       struct{ Type, Endpoint string }
+			ProtocolVersion string
+			Tools           []string
+			Authentication  struct {
+				Required bool
+				Schemes  []string
+			}
+		}
+		if err := json.Unmarshal(get.Body.Bytes(), &card); err != nil {
+			t.Fatal(err)
+		}
+		remote := openAnyServerCard.Remotes[0]
+		if card.ServerInfo.Name != openAnyServerCard.Title || card.ServerInfo.Version != openAnyServerCard.Version ||
+			card.Transport.Type != remote.Type || card.Transport.Endpoint != remote.URL+"/" ||
+			!slices.Contains(remote.SupportedProtocolVersions, card.ProtocolVersion) || !slices.Equal(card.Tools, []string{"dynamic"}) ||
+			card.Authentication.Required || !slices.Equal(card.Authentication.Schemes, []string{"bearer"}) {
+			t.Fatalf("incorrect discovery metadata for %s", path)
+		}
+		etag := get.Header().Get("ETag")
+		if etag == "" || etag == serverCardETag || request("GET", etag).Code != 304 || request("GET", serverCardETag).Code != 200 {
+			t.Fatalf("incorrect conditional response for %s", path)
+		}
+		head := request("HEAD", "")
+		if head.Code != 200 || head.Body.Len() != 0 || head.Header().Get("ETag") != etag || request("OPTIONS", "").Code != 204 || request("POST", "").Code != 405 {
+			t.Fatalf("unexpected method handling for %s", path)
+		}
+		bad := httptest.NewRecorder()
+		h.ServeHTTP(bad, httptest.NewRequest("GET", "https://example.org"+path, nil))
+		off := httptest.NewRecorder()
+		disabled.ServeHTTP(off, httptest.NewRequest("GET", "http://localhost"+path, nil))
+		if bad.Code != 403 || off.Code != 404 {
+			t.Fatalf("host=%d disabled=%d", bad.Code, off.Code)
+		}
 	}
 }
 

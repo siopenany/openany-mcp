@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-03-26",
+  "serverInfo": { "name": "OpenAny", "title": "OpenAny", "version": "0.1.0" },
+  "description": "OpenAny is the B2A Gateway connecting AI agents to models, data APIs and tools through one key and one shared balance. Pay per use, no subscriptions.",
+  "documentationUrl": "https://openany.si/mcp/",
+  "transport": { "type": "streamable-http", "endpoint": "https://mcp.openany.si/" },
+  "capabilities": { "prompts": {}, "resources": {}, "tools": {} },
+  "authentication": { "required": false, "schemes": ["bearer"] },
+  "instructions": "Public discovery requires no key. Authenticated account reads and execution require an OpenAny API key in the Authorization: Bearer header. This service has no OAuth flow. Use initialize and tools/list for current capabilities; inspect the selected resource schema and price before authorized execution. Discovery does not authorize spending. Never place keys in chat, URLs or logs.",
+  "tools": ["dynamic"],
+  "resources": ["dynamic"],
+  "prompts": ["dynamic"]
+}

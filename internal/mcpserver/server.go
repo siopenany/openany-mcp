@@ -77,7 +77,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	// Public discovery metadata. Browser clients send Origin and must not be
 	// blocked by MCP_ALLOWED_ORIGINS; the card carries no credentials.
-	if r.URL.Path == serverCardPath {
+	if r.URL.Path == serverCardPath || (h.options.LiteEnabled && isDiscoveryCard(r.URL.Path)) {
 		serveServerCard(w, r, h.options.BenefitsEnabled)
 		return
 	}
