@@ -12,5 +12,5 @@
   "repository": "https://github.com/openanysi/openany-mcp",
   "license": "MIT",
   "privacyPolicyUrl": "https://openany.si/privacy/",
-  "keywords": ["openany", "mcp", "marketplace", "agents"]
+  "keywords": ["openany", "mcp", "gateway", "agents"]
 }

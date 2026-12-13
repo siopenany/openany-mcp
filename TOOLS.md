@@ -1,9 +1,12 @@
 # OpenAny `/mcp` tools
 
-Public `tools/list` on `https://mcp.openany.si/mcp` returned these 3,268 tools
-on 10 November 2026 (server `OpenAny` 0.1.0, 66 pages). Each line is that
-tool's `title`. The recommended server is `https://mcp.openany.si`. Its four tools, and the same tools on `https://mcp.openany.si/mcp-lite`, are
-listed in [README.md](README.md).
+OpenAny is the B2A Gateway for AI agents. This archived tool-title inventory
+was captured from `https://mcp.openany.si/mcp` on 10 November 2026; it is not
+a current catalog or a promise of runtime availability. For current catalog
+counts and supported capabilities, use `openany_overview` or
+[the live machine directory](https://openany.si/llms.txt).
+The recommended server is `https://mcp.openany.si`; connection instructions
+are maintained in [README.md](README.md).
 
 - `accurlex_post_law_search_deep_accurlex_law_search`: accurLex - Statute Search - Free Deep Mode
 - `accurlex_post_law_search_expert_accurlex_law_search`: accurLex - Statute Search - Promotional Expert Mode

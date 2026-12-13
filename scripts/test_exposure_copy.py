@@ -19,6 +19,40 @@ ACTIVE_COPY = [
 
 
 class ExposureCopyTests(unittest.TestCase):
+    def test_client_skills_distinguish_catalog_discovery_from_execution(self):
+        for name in ACTIVE_COPY:
+            if not name.endswith("/SKILL.md"):
+                continue
+            with self.subTest(path=name):
+                text = (ROOT / name).read_text()
+                self.assertIn("B2A (Business-to-Agent) Gateway", text)
+                self.assertIn("Customers purchase OpenAny service usage from Alephant AI LLC", text)
+                self.assertIn("OpenAny handles delivery, support, refund requests and disputes", text)
+                self.assertIn("`run_api` requires an OpenAny API key even for free calls", text)
+                self.assertIn("Reuse a securely configured key", text)
+                self.assertIn("not proof of successful execution", text)
+                self.assertNotRegex(text, r"(?i)\bsellers?\b|treat those counts as live")
+
+    def test_archived_inventory_points_to_current_discovery(self):
+        intro = (ROOT / "TOOLS.md").read_text().split("\n- ", 1)[0]
+        self.assertIn("archived tool-title inventory", intro)
+        self.assertIn("openany_overview", intro)
+        self.assertIn("https://openany.si/llms.txt", intro)
+        self.assertNotRegex(intro, r"(?i)\b(?:[\d,]+|four|five) tools\b")
+
+    def test_plugin_discovery_keywords(self):
+        for name in [
+            ".antigravity-plugin/plugin.json", ".claude-plugin/marketplace.json",
+            ".cursor-plugin/plugin.json", "plugins/openany/plugin.json",
+            "plugins/claude-code/.claude-plugin/plugin.json",
+            "plugins/claude-code/.codex-plugin/plugin.json",
+        ]:
+            with self.subTest(path=name):
+                manifest = json.loads((ROOT / name).read_text())
+                for plugin in manifest.get("plugins", [manifest]):
+                    self.assertIn("gateway", plugin["keywords"])
+                    self.assertNotIn("marketplace", plugin["keywords"])
+
     def test_maintained_entry_copy_has_no_fixed_catalog_promises(self):
         for name in ACTIVE_COPY:
             with self.subTest(path=name):

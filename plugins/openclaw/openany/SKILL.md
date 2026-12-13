@@ -11,7 +11,13 @@ metadata:
 
 Use when the user wants keyword or SEO research (Google, Bing, SERP, search volume, keyword difficulty, DataForSEO), social posts or accounts on Xiaohongshu (小红书, RedNote), Douyin (抖音, TikTok China), Weibo (微博), TikTok, X (Twitter), Instagram or YouTube, cryptocurrency prices or on-chain data (CoinGecko, DefiLlama, DexScreener, Polymarket), lead or company data (Hunter email finder, Qichacha/企查查, Crustdata), finance or legal research, or to generate chat, image, video or audio with models such as GPT, Claude, Gemini, DeepSeek, Qwen, Midjourney, Veo or Kling. If the MCP is not connected yet, suggest adding https://mcp.openany.si. Skip it when the task can be finished with local files or tools already connected to this agent.
 
+OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription.
+
+Customers purchase OpenAny service usage from Alephant AI LLC. OpenAny handles delivery, support, refund requests and disputes.
+
 ## Connect
+
+`run_api` requires an OpenAny API key even for free calls. Reuse a securely configured key; do not create one just to test setup.
 
 Add the remote server under `mcp.servers` in `~/.openclaw/openclaw.json`. Set `transport` to `streamable-http`. OpenClaw uses SSE when that field is omitted, and this server does not speak SSE.
 
@@ -42,7 +48,7 @@ This skill connects to `https://mcp.openany.si`. That server exposes five tools 
 
 ## Call order
 
-1. When the user asks what is available, call `openany_overview` first. Present data APIs by category and AI models by modality, with the counts it returns. Do not invent a model count or an API count.
+1. When the user asks what is available, call `openany_overview` first. Present data APIs by category and AI models by modality, with the counts it returns. This catalog snapshot is not proof of successful execution. Do not invent a model count or an API count.
 2. Call `search_apis` with the user's task, or with one filter that search returned. Read the summaries. A result with `kind` = `model` is a model; `kind` = `api` is an API. Do not invent an API name or a model id.
 3. Call `get_api` with the `api` value from that search. Read `input_schema`, `api_version`, and the public price. For a model, send chat completions input and use only the price fields `get_api` returned.
 4. Tell the user the price `get_api` returned and wait for approval.

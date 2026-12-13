@@ -9,9 +9,13 @@ Use when the user wants keyword or SEO research (Google, Bing, SERP, search volu
 
 OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools. Access them through one API key and one shared balance, via MCP or REST. Pay per use, with no monthly OpenAny subscription. This plugin is maintained by Alephant AI LLC. It is not an Anthropic certification and it is not a listing in Anthropic's official plugin directory.
 
-The plugin is free to install. A model, API, or other listing may charge under its own current terms. Installing the plugin, connecting, and saving a key do not approve that charge.
+Customers purchase OpenAny service usage from Alephant AI LLC. OpenAny handles delivery, support, refund requests and disputes.
+
+The plugin is free to install. OpenAny bills the shared balance at the selected resource's current price and billing unit. Installing the plugin, connecting, and saving a key do not approve that charge.
 
 ## Server
+
+`run_api` requires an OpenAny API key even for free calls. Reuse a securely configured key; do not create one just to test setup.
 
 The packaged server is remote Streamable HTTP at `https://mcp.openany.si`. `/mcp-lite` is the same server. It exposes five tools by default: `openany_overview`, `search_apis`, `get_api`, `run_api`, and `get_account`. Queries and tool inputs are sent to OpenAny. They leave this machine.
 
@@ -26,7 +30,7 @@ Codex reads `bearer_token_env_var` `OPENANY_API_KEY` from the same file. Codex C
 
 ## Call order
 
-1. When the user asks what is available, call `openany_overview` first. Present what it returns. Do not invent a model count or an API count.
+1. When the user asks what is available, call `openany_overview` first. Present what it returns. This catalog snapshot is not proof of successful execution. Do not invent a model count or an API count.
 2. `search_apis` with the user's task or one filter that search returned. Read the summaries. Do not invent an API name or a model id.
 3. `get_api` with the `api` value from that search. Read `input_schema`, `api_version`, and the price and billing unit shown for that item. A displayed price is not a lock, and it is not a rule for every other listing.
 4. `run_api` only after the user approves that call. Pass that same `api`, the `api_version` from `get_api`, and `input` that matches `input_schema`.

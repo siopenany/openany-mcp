@@ -15,9 +15,13 @@ Follow only the Key section for the client that loaded this plugin. Do not copy 
 
 ## Key
 
+`run_api` requires an OpenAny API key even for free calls. Reuse a securely configured key; do not create one just to test setup.
+
 Do not paste the key into chat, a prompt, a screenshot, or a file in this repository. Do not print the header.
 
-The plugin is MIT licensed. Installing it and using the plugin is free. OpenAny models, APIs, and other listings are a separate service and can charge under that listing's current terms. Installing the plugin, connecting, and saving the key do not approve that charge.
+Customers purchase OpenAny service usage from Alephant AI LLC. OpenAny handles delivery, support, refund requests and disputes.
+
+The plugin is MIT licensed and free to install and use. The OpenAny gateway is a separate service. OpenAny bills the shared balance at the selected resource's current price and billing unit. Installing the plugin, connecting, and saving the key do not approve that charge.
 
 ### Cursor
 
@@ -31,7 +35,7 @@ A hand-written `~/.cursor/mcp.json` entry is a different file. That file uses `$
 
 Antigravity reads `mcp_config.json`. It does not use the Cursor `.mcp.json` header. The header placeholder is `Authorization: Bearer ${OPENANY_API_KEY}`. The declared variable is `OPENANY_API_KEY`.
 
-Antigravity's plugin guide says that declaring MCP `variables` leaves the plugin disabled after `agy plugin install` until those values are entered. The documented variable fields are `name`, `title`, `description`, and `link`. That field list has no optional flag. Enter the key in the Antigravity setup dialog (Customizations > Installed, or `/plugin` in the CLI). Create it at https://openany.si/dashboard?page=api-keys.
+Antigravity's plugin guide says that declaring MCP `variables` leaves the plugin disabled after `agy plugin install` until those values are entered. The documented variable fields are `name`, `title`, `description`, and `link`. That field list has no optional flag. Enter the key in the Antigravity setup dialog (Customizations > Installed, or `/plugin` in the CLI). If no usable key exists, the user can create one at https://openany.si/dashboard/?page=api-keys.
 
 Do not tell an Antigravity user to leave the key empty because the Cursor session above connected that way. A catalog response without a key, where the server allows one, does not enable this Antigravity plugin. Enter the key in the dialog before expecting the plugin to connect.
 
@@ -39,7 +43,7 @@ Do not tell an Antigravity user to leave the key empty because the Cursor sessio
 
 The server lists five tools by default: `openany_overview`, `search_apis`, `get_api`, `run_api`, and `get_account`.
 
-1. `openany_overview` returns the current catalog snapshot, including counts. Treat those counts as live. Do not memorize them or quote them as a fixed catalog size.
+1. `openany_overview` returns the current catalog snapshot, including counts. Counts reflect published inventory, not proof of successful execution. Do not memorize them or quote them as a fixed catalog size.
 2. `search_apis` finds candidate models and APIs. Do not invent a name.
 3. `get_api` reads the selected item, including its schema and the price and billing unit shown for that item. A displayed price is not a lock, and it is not a rule for every other listing. Listings can differ in authentication, payment, execution, and delivery.
 4. `get_account` reads public rules without a key or personal account status with the caller's key; it does not execute a business call.
